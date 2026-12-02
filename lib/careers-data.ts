@@ -396,3 +396,70 @@ export const CAREER_GROWTH_TRACK = [
     { level: 'Lead', desc: 'Manajemen sprint teknis & bimbingan tim engineer' },
     { level: 'Manager / Head', desc: 'Strategi departemen, alokasi kapabilitas & business alignment' }
 ];
+
+const parseStringList = (val?: string[] | string | null): string[] | undefined => {
+    if (!val) return undefined;
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (typeof val === 'string') {
+        try {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed)) return parsed.filter(Boolean);
+        } catch {
+            // Treat newline-delimited or plain string as list
+        }
+        const lines = val.split(/\r?\n/).map(s => s.replace(/^[\-\*\•\s]+/, '').trim()).filter(Boolean);
+        return lines.length > 0 ? lines : [val];
+    }
+    return undefined;
+};
+
+export function normalizeCareer(raw: Career): Career {
+    let formattedClosingDate = raw.closing_date;
+    let derivedStatus: 'open' | 'closing_soon' | 'closed' = raw.status || 'open';
+
+    if (raw.closing_date && /^\d{4}-\d{2}-\d{2}/.test(raw.closing_date)) {
+        const dt = new Date(raw.closing_date);
+        if (!Number.isNaN(dt.getTime())) {
+            formattedClosingDate = dt.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric',
+            });
+            if (!raw.status) {
+                const now = new Date();
+                const diffDays = (dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
+                if (diffDays < 0) derivedStatus = 'closed';
+                else if (diffDays <= 7) derivedStatus = 'closing_soon';
+                else derivedStatus = 'open';
+            }
+        }
+    }
+
+    if (raw.is_active === false) {
+        derivedStatus = 'closed';
+    }
+
+    const salaryMin = raw.salary_min !== undefined && raw.salary_min !== null && raw.salary_min !== ('' as any)
+        ? Number(raw.salary_min)
+        : undefined;
+    const salaryMax = raw.salary_max !== undefined && raw.salary_max !== null && raw.salary_max !== ('' as any)
+        ? Number(raw.salary_max)
+        : undefined;
+
+    return {
+        ...raw,
+        department: raw.department || 'General',
+        type: raw.type || 'Full-time',
+        location: raw.location || 'Hybrid',
+        level: raw.level || 'All Levels',
+        closing_date: formattedClosingDate || 'Terbuka Hingga Terisi',
+        status: derivedStatus,
+        salary_min: Number.isFinite(salaryMin) ? salaryMin : undefined,
+        salary_max: Number.isFinite(salaryMax) ? salaryMax : undefined,
+        responsibilities: parseStringList(raw.responsibilities),
+        requirements: parseStringList(raw.requirements),
+        nice_to_have: parseStringList(raw.nice_to_have),
+        benefits: parseStringList(raw.benefits),
+        required_skills: parseStringList(raw.required_skills),
+    };
+}

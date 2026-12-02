@@ -8,7 +8,7 @@ import { useAuth } from '../../../context/AuthContext';
 import ScrollReveal from '../../../components/ScrollReveal';
 import SpotlightCard from '../../../components/SpotlightCard';
 import { api, Career } from '../../../lib/api';
-import { CAREERS_DATABASE, HIRING_PROCESS } from '../../../lib/careers-data';
+import { CAREERS_DATABASE, HIRING_PROCESS, normalizeCareer } from '../../../lib/careers-data';
 import { executeRecaptcha } from '../../../lib/recaptcha';
 import { 
     Briefcase, MapPin, Clock, Calendar, GraduationCap, DollarSign,
@@ -24,6 +24,7 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
     const router = useRouter();
 
     const [job, setJob] = useState<Career | null>(null);
+    const [allCareers, setAllCareers] = useState<Career[]>(CAREERS_DATABASE);
     const [loadingJob, setLoadingJob] = useState(true);
 
     // Form state matching brief requirements
@@ -45,22 +46,33 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
-        const localJob = CAREERS_DATABASE.find(c => c.slug === slug);
-        if (localJob) {
-            setJob(localJob);
-            setLoadingJob(false);
-        } else {
-            api.getCareerBySlug(slug)
-                .then(data => {
-                    setJob(data);
+        let isMounted = true;
+        // API-first so edits/new vacancies in Filament CMS reflect immediately, fallback to local database
+        api.getCareerBySlug(slug)
+            .then(data => {
+                if (isMounted && data) {
+                    setJob(normalizeCareer(data));
                     setLoadingJob(false);
-                })
-                .catch(() => {
-                    // Fallback to first job
-                    setJob(CAREERS_DATABASE[0]);
-                    setLoadingJob(false);
-                });
-        }
+                }
+            })
+            .catch(() => {
+                if (!isMounted) return;
+                const localJob = CAREERS_DATABASE.find(c => c.slug === slug);
+                setJob(localJob || CAREERS_DATABASE[0]);
+                setLoadingJob(false);
+            });
+
+        api.getCareers()
+            .then(list => {
+                if (isMounted && Array.isArray(list) && list.length > 0) {
+                    setAllCareers(list.map(normalizeCareer));
+                }
+            })
+            .catch(() => {
+                // Keep CAREERS_DATABASE fallback for similar jobs
+            });
+
+        return () => { isMounted = false; };
     }, [slug]);
 
     // Pre-fill user data if logged in
@@ -204,11 +216,11 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
     }[job.status || 'open'];
 
     const salaryString = job.salary_min && job.salary_max
-        ? `Rp${job.salary_min.toLocaleString('id-ID')} – Rp${job.salary_max.toLocaleString('id-ID')} / bulan`
+        ? `Rp${Number(job.salary_min).toLocaleString('id-ID')} – Rp${Number(job.salary_max).toLocaleString('id-ID')} / bulan`
         : 'Kompetitif (Sesuai Pengalaman)';
 
-    // Similar jobs: other jobs in database
-    const similarJobs = CAREERS_DATABASE
+    // Similar jobs: other jobs from live CMS (or fallback database)
+    const similarJobs = allCareers
         .filter(c => c.slug !== job.slug)
         .slice(0, 3);
 

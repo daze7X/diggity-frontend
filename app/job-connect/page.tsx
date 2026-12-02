@@ -15,7 +15,8 @@ import {
     WHY_DIGGITY_POINTS, 
     EVP_MATRIX, 
     CAREER_DEVELOPMENT_AREAS, 
-    CAREER_GROWTH_TRACK 
+    CAREER_GROWTH_TRACK,
+    normalizeCareer
 } from '../../lib/careers-data';
 import { 
     Briefcase, MapPin, Clock, ArrowRight, UserPlus, Users, 
@@ -46,12 +47,51 @@ export default function JobConnectPage() {
     const tabFromUrl = searchParams.get('tab');
 
     const [activeTab, setActiveTab] = useState<'careers' | 'mentor' | 'b2b'>('careers');
+    const [careers, setCareers] = useState<Career[]>(CAREERS_DATABASE);
+    const [loadingCareers, setLoadingCareers] = useState<boolean>(true);
 
     useEffect(() => {
         if (tabFromUrl === 'mentor') setActiveTab('mentor');
         else if (tabFromUrl === 'b2b') setActiveTab('b2b');
         else if (tabFromUrl === 'careers') setActiveTab('careers');
     }, [tabFromUrl]);
+
+    // Fetch live careers from Laravel Filament CMS API, fallback to CAREERS_DATABASE if offline/empty
+    useEffect(() => {
+        let isMounted = true;
+        api.getCareers()
+            .then((data) => {
+                if (isMounted && Array.isArray(data) && data.length > 0) {
+                    setCareers(data.map(normalizeCareer));
+                }
+            })
+            .catch(() => {
+                // Keep CAREERS_DATABASE fallback when backend is unreachable
+            })
+            .finally(() => {
+                if (isMounted) setLoadingCareers(false);
+            });
+        return () => { isMounted = false; };
+    }, []);
+
+    // Dynamic filter options derived from live careers + defaults
+    const departmentOptions = useMemo(() => {
+        const set = new Set<string>(DEPARTMENTS);
+        careers.forEach((c) => { if (c.department) set.add(c.department); });
+        return Array.from(set);
+    }, [careers]);
+
+    const typeOptions = useMemo(() => {
+        const set = new Set<string>(TYPES);
+        careers.forEach((c) => { if (c.type) set.add(c.type); });
+        return Array.from(set);
+    }, [careers]);
+
+    const levelOptions = useMemo(() => {
+        const set = new Set<string>(LEVELS);
+        careers.forEach((c) => { if (c.level) set.add(c.level); });
+        return Array.from(set);
+    }, [careers]);
 
     // Vacancy Filters
     const [searchQuery, setSearchQuery] = useState('');
@@ -89,29 +129,29 @@ export default function JobConnectPage() {
     const [mentorMessage, setMentorMessage] = useState('');
 
     const filteredCareers = useMemo(() => {
-        return CAREERS_DATABASE.filter((job) => {
+        return careers.filter((job) => {
             const matchesSearch = searchQuery.trim() === '' || 
                 job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 (job.department && job.department.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                job.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (job.location && job.location.toLowerCase().includes(searchQuery.toLowerCase())) ||
                 (job.required_skills && job.required_skills.some(s => s.toLowerCase().includes(searchQuery.toLowerCase())));
 
             const matchesDept = selectedDept === 'All' || job.department === selectedDept;
             const matchesType = selectedType === 'All' || job.type === selectedType;
             
             const matchesMechanism = selectedMechanism === 'All' || 
-                (selectedMechanism === 'Remote' && job.location.includes('Remote')) ||
-                (selectedMechanism === 'Hybrid' && job.location.includes('Hybrid')) ||
-                (selectedMechanism === 'On-site' && job.location.includes('On-site'));
+                (selectedMechanism === 'Remote' && (job.location || '').toLowerCase().includes('remote')) ||
+                (selectedMechanism === 'Hybrid' && (job.location || '').toLowerCase().includes('hybrid')) ||
+                (selectedMechanism === 'On-site' && (job.location || '').toLowerCase().includes('on-site'));
 
             const matchesLevel = selectedLevel === 'All' || 
-                (job.level && job.level.includes(selectedLevel));
+                (job.level && job.level.toLowerCase().includes(selectedLevel.toLowerCase()));
 
             const matchesStatus = selectedStatus === 'All' || job.status === selectedStatus;
 
             return matchesSearch && matchesDept && matchesType && matchesMechanism && matchesLevel && matchesStatus;
         });
-    }, [searchQuery, selectedDept, selectedType, selectedMechanism, selectedLevel, selectedStatus]);
+    }, [careers, searchQuery, selectedDept, selectedType, selectedMechanism, selectedLevel, selectedStatus]);
 
     const handleTalentSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -334,7 +374,9 @@ Ringkasan Pengalaman: ${mentorForm.bio}`;
                                             />
                                         </div>
                                         <span className="text-xs font-bold text-text-gray self-start md:self-center">
-                                            {filteredCareers.length} {locale === 'en' ? 'positions available' : 'posisi ditemukan'}
+                                            {loadingCareers
+                                                ? (locale === 'en' ? 'Syncing latest vacancies...' : 'Menyinkronkan lowongan terbaru...')
+                                                : `${filteredCareers.length} ${locale === 'en' ? 'positions available' : 'posisi ditemukan'}`}
                                         </span>
                                     </div>
 
@@ -347,7 +389,7 @@ Ringkasan Pengalaman: ${mentorForm.bio}`;
                                                 onChange={(e) => setSelectedDept(e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl bg-white dark:bg-glass-bg border border-glass-border text-xs font-bold text-text-main outline-none cursor-pointer"
                                             >
-                                                {DEPARTMENTS.map(d => <option key={d} value={d}>{d}</option>)}
+                                                {departmentOptions.map(d => <option key={d} value={d}>{d}</option>)}
                                             </select>
                                         </div>
 
@@ -358,7 +400,7 @@ Ringkasan Pengalaman: ${mentorForm.bio}`;
                                                 onChange={(e) => setSelectedType(e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl bg-white dark:bg-glass-bg border border-glass-border text-xs font-bold text-text-main outline-none cursor-pointer"
                                             >
-                                                {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
+                                                {typeOptions.map(t => <option key={t} value={t}>{t}</option>)}
                                             </select>
                                         </div>
 
@@ -380,7 +422,7 @@ Ringkasan Pengalaman: ${mentorForm.bio}`;
                                                 onChange={(e) => setSelectedLevel(e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl bg-white dark:bg-glass-bg border border-glass-border text-xs font-bold text-text-main outline-none cursor-pointer"
                                             >
-                                                {LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
+                                                {levelOptions.map(l => <option key={l} value={l}>{l}</option>)}
                                             </select>
                                         </div>
 

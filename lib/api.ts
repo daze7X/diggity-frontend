@@ -386,8 +386,8 @@ export const api = {
     
     getPricings: (): Promise<Pricing[]> => fetchAPI('/pricings'),
     
-    getCareers: (): Promise<Career[]> => fetchAPI('/careers'),
-    getCareerBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`),
+    getCareers: (): Promise<Career[]> => fetchAPI('/careers', { cache: 'no-store' }),
+    getCareerBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`, { cache: 'no-store' }),
     
     getSolutions: (): Promise<Service[]> => fetchAPI('/solutions'),
     getSolutionBySlug: (slug: string): Promise<Service> => fetchAPI(`/solutions/${slug}`),

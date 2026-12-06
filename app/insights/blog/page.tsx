@@ -125,14 +125,31 @@ function BlogHubContent() {
             });
     }, []);
 
+    // Dynamic categories derived from live CMS blogs
+    const categoryOptions = useMemo(() => {
+        const set = new Set<string>(['All']);
+        blogs.forEach((b) => {
+            if (b.category?.name) set.add(b.category.name);
+        });
+        if (set.size <= 1) {
+            CATEGORIES.forEach((c) => set.add(c));
+        }
+        return Array.from(set);
+    }, [blogs]);
+
     // Filter by category and search query
     const filteredBlogs = useMemo(() => {
         return blogs.filter((blog) => {
-            const matchesCat = activeCategory === 'All' || 
-                (blog.category?.name?.toLowerCase().includes(activeCategory.toLowerCase()));
+            const catName = (blog.category?.name || '').toLowerCase();
+            const targetCat = activeCategory.toLowerCase();
+            const matchesCat = activeCategory === 'All' ||
+                catName === targetCat ||
+                catName.includes(targetCat) ||
+                targetCat.includes(catName);
             const matchesSearch = !searchQuery.trim() || 
                 blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                blog.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (blog.content || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (blog.excerpt || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
                 (blog.tags && blog.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase())));
             return matchesCat && matchesSearch;
         });
@@ -191,7 +208,7 @@ function BlogHubContent() {
 
                     {/* Category Filter Pills */}
                     <div className="flex flex-wrap justify-center gap-2">
-                        {CATEGORIES.map(cat => (
+                        {categoryOptions.map(cat => (
                             <button 
                                 key={cat}
                                 onClick={() => {

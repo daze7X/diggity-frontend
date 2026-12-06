@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { api, Blog } from '../../../lib/api';
 import { Search, ArrowRight, Calendar, Tag, Radio, Clock, ChevronRight } from 'lucide-react';
 
 export interface NewsItem {
-    id: number;
+    id: number | string;
     slug: string;
+    href?: string;
     title: string;
     category: string;
     excerpt: string;
@@ -131,9 +133,79 @@ export default function NewsHubPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState('All');
     const [visibleCount, setVisibleCount] = useState(5);
+    const [cmsNews, setCmsNews] = useState<NewsItem[]>([]);
+
+    useEffect(() => {
+        let isMounted = true;
+        const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity';
+
+        api.getInsights()
+            .then((blogs: Blog[]) => {
+                if (!isMounted || !Array.isArray(blogs)) return;
+                const matching = blogs.filter((b) => {
+                    const type = (b.content_type || '').toLowerCase();
+                    const cat = (b.category?.name || '').toLowerCase();
+                    return type === 'news' ||
+                        cat.includes('berita') ||
+                        cat.includes('news') ||
+                        cat.includes('pengumuman') ||
+                        cat.includes('announcement');
+                });
+
+                const mapped: NewsItem[] = matching.map((b) => {
+                    const rawDate = b.published_date || b.created_at;
+                    const dt = rawDate ? new Date(rawDate) : null;
+                    const formattedDate = dt && !Number.isNaN(dt.getTime())
+                        ? dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
+                        : 'Terbaru';
+                    const imageUrl = b.image
+                        ? (b.image.startsWith('http') ? b.image : `${storageUrl}/${b.image}`)
+                        : 'https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop';
+                    const plainExcerpt = (b.excerpt || b.content || '')
+                        .replace(/[#*_`>\[\]]/g, '')
+                        .trim();
+
+                    return {
+                        id: `cms-${b.id}`,
+                        slug: b.slug,
+                        href: `/insights/${b.slug}`,
+                        title: b.title,
+                        category: b.category?.name || 'Announcement',
+                        excerpt: plainExcerpt.slice(0, 220),
+                        content: b.content,
+                        author: b.author || 'Diggity Editorial Team',
+                        date: formattedDate,
+                        readTime: b.reading_time || '3 min read',
+                        image: imageUrl,
+                        isFeatured: Boolean(b.is_featured),
+                        tags: Array.isArray(b.tags) ? b.tags : [],
+                    };
+                });
+
+                setCmsNews(mapped);
+            })
+            .catch(() => {
+                // Keep static fallback NEWS_DATABASE when API is unavailable
+            });
+
+        return () => { isMounted = false; };
+    }, []);
+
+    const allNews = useMemo(() => {
+        if (cmsNews.length === 0) return NEWS_DATABASE;
+        const cmsSlugs = new Set(cmsNews.map(n => n.slug));
+        return [...cmsNews, ...NEWS_DATABASE.filter(n => !cmsSlugs.has(n.slug))];
+    }, [cmsNews]);
+
+    const categoryOptions = useMemo(() => {
+        const set = new Set<string>(['All']);
+        cmsNews.forEach(n => { if (n.category) set.add(n.category); });
+        CATEGORIES.forEach(c => set.add(c));
+        return Array.from(set);
+    }, [cmsNews]);
 
     const filteredNews = useMemo(() => {
-        return NEWS_DATABASE.filter(item => {
+        return allNews.filter(item => {
             const matchesCategory = activeCategory === 'All' || item.category.toLowerCase() === activeCategory.toLowerCase();
             const matchesSearch = searchQuery.trim() === '' || 
                 item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -142,11 +214,11 @@ export default function NewsHubPage() {
                 item.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
             return matchesCategory && matchesSearch;
         });
-    }, [activeCategory, searchQuery]);
+    }, [allNews, activeCategory, searchQuery]);
 
     const featuredNews = useMemo(() => {
-        return filteredNews.find(n => n.isFeatured) || filteredNews[0] || NEWS_DATABASE[0];
-    }, [filteredNews]);
+        return filteredNews.find(n => String(n.id).startsWith('cms-')) || filteredNews.find(n => n.isFeatured) || filteredNews[0] || allNews[0];
+    }, [filteredNews, allNews]);
 
     const supportingNews = useMemo(() => {
         return filteredNews.filter(n => n.id !== featuredNews?.id);
@@ -159,7 +231,7 @@ export default function NewsHubPage() {
     const handleViewAllNews = () => {
         setActiveCategory('All');
         setSearchQuery('');
-        setVisibleCount(NEWS_DATABASE.length);
+        setVisibleCount(allNews.length);
         const listEl = document.getElementById('news-listing-anchor');
         if (listEl) {
             listEl.scrollIntoView({ behavior: 'smooth' });
@@ -199,7 +271,7 @@ export default function NewsHubPage() {
 
                     {/* Category Filter Pills */}
                     <div className="flex flex-wrap justify-center gap-2">
-                        {CATEGORIES.map(cat => (
+                        {categoryOptions.map(cat => (
                             <button 
                                 key={cat}
                                 onClick={() => {
@@ -255,7 +327,7 @@ export default function NewsHubPage() {
                             <div className="lg:col-span-7 h-full">
                                 <ScrollReveal animation="slide-right" className="h-full">
                                     <Link 
-                                        href={`/insights/news/${featuredNews.slug}`} 
+                                        href={featuredNews.href || `/insights/news/${featuredNews.slug}`} 
                                         className="block h-full group bg-white dark:bg-glass-bg border border-glass-border rounded-3xl overflow-hidden hover:border-indigo-500/50 transition-all shadow-sm hover:shadow-xl flex flex-col"
                                     >
                                         <div className="w-full aspect-[16/10] bg-slate-200 relative overflow-hidden">
@@ -297,7 +369,7 @@ export default function NewsHubPage() {
                             {displayedSupporting.map((news, i) => (
                                 <ScrollReveal key={news.id} animation="slide-left" delay={i * 80}>
                                     <Link 
-                                        href={`/insights/news/${news.slug}`} 
+                                        href={news.href || `/insights/news/${news.slug}`} 
                                         className="block group bg-white dark:bg-glass-bg border border-glass-border rounded-2xl p-5 hover:border-indigo-500/50 transition-all flex flex-col shadow-sm hover:shadow-md"
                                     >
                                         <div className="flex items-center justify-between gap-2 mb-2">

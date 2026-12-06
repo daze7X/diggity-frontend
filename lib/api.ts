@@ -144,6 +144,9 @@ export interface Service {
     category?: Category;
     seo_meta?: SeoMeta;
     content_type?: string;
+    excerpt?: string;
+    status?: string;
+    published_date?: string;
     author?: string;
     reading_time?: string;
     tags?: string[];
@@ -197,6 +200,9 @@ export interface Blog {
     created_at: string;
     seo_meta?: SeoMeta;
     content_type?: string;
+    excerpt?: string;
+    status?: string;
+    published_date?: string;
     author?: string;
     reading_time?: string;
     tags?: string[];
@@ -439,8 +445,8 @@ export const api = {
     },
     getCourseBySlug: (slug: string): Promise<Course> => fetchAPI(`/academy/${slug}`),
     
-    getInsights: (): Promise<Blog[]> => fetchAPI('/blogs'),
-    getInsightBySlug: (slug: string): Promise<Blog> => fetchAPI(`/blogs/${slug}`),
+    getInsights: (): Promise<Blog[]> => fetchAPI('/blogs', { cache: 'no-store' }),
+    getInsightBySlug: (slug: string): Promise<Blog> => fetchAPI(`/blogs/${slug}`, { cache: 'no-store' }),
     
     getJobConnect: (): Promise<Career[]> => fetchAPI('/careers'),
     getJobConnectBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`),

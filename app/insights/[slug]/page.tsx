@@ -135,11 +135,13 @@ export default async function BlogDetail({ params }: Props) {
                 
                 {/* Back Link */}
                 <Link
-                    href="/insights/blog"
+                    href={(blog.content_type || '').toLowerCase() === 'news' ? '/insights/news' : '/insights/blog'}
                     className="inline-flex items-center text-sm font-semibold text-text-muted hover:text-brand-blue transition-colors group"
                 >
                     <ArrowLeft className="mr-2 w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
-                    {isEn ? 'Back to Blog & Insights' : 'Kembali ke Blog & Wawasan'}
+                    {(blog.content_type || '').toLowerCase() === 'news'
+                        ? (isEn ? 'Back to News & Announcements' : 'Kembali ke Kabar & Berita')
+                        : (isEn ? 'Back to Blog & Insights' : 'Kembali ke Blog & Wawasan')}
                 </Link>
 
                 {/* 1. JUDUL & 2. METADATA (Urutan Sesuai Brief 3.2) */}
@@ -162,7 +164,7 @@ export default async function BlogDetail({ params }: Props) {
                         <div className="w-1 h-1 rounded-full bg-glass-border" />
                         <div className="flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-brand-blue" />
-                            <span>{formatDate(blog.created_at)}</span>
+                            <span>{formatDate(blog.published_date || blog.created_at)}</span>
                         </div>
                         <div className="w-1 h-1 rounded-full bg-glass-border" />
                         <div className="flex items-center gap-1.5">

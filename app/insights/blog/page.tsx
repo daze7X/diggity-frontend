@@ -111,8 +111,15 @@ function BlogHubContent() {
         setIsLoading(true);
         api.getInsights()
             .then((data) => {
-                if (data && data.length > 0) {
-                    setBlogs(data);
+                const blogOnly = Array.isArray(data)
+                    ? data.filter(
+                        (b) =>
+                            (b.content_type || 'blog').toLowerCase() !== 'news' &&
+                            (b.status || '').toLowerCase() !== 'archived'
+                    )
+                    : [];
+                if (blogOnly.length > 0) {
+                    setBlogs(blogOnly);
                 } else {
                     setBlogs(fallbackBlogs);
                 }

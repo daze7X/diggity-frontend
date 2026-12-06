@@ -143,6 +143,7 @@ export default function NewsHubPage() {
             .then((blogs: Blog[]) => {
                 if (!isMounted || !Array.isArray(blogs)) return;
                 const matching = blogs.filter((b) => {
+                    if ((b.status || '').toLowerCase() === 'archived') return false;
                     const type = (b.content_type || '').toLowerCase();
                     const cat = (b.category?.name || '').toLowerCase();
                     return type === 'news' ||
@@ -152,7 +153,13 @@ export default function NewsHubPage() {
                         cat.includes('announcement');
                 });
 
-                const mapped: NewsItem[] = matching.map((b) => {
+                const sorted = [...matching].sort((a, b) => {
+                    const da = new Date(a.published_date || a.created_at || 0).getTime();
+                    const db = new Date(b.published_date || b.created_at || 0).getTime();
+                    return db - da;
+                });
+
+                const mapped: NewsItem[] = sorted.map((b) => {
                     const rawDate = b.published_date || b.created_at;
                     const dt = rawDate ? new Date(rawDate) : null;
                     const formattedDate = dt && !Number.isNaN(dt.getTime())
@@ -162,7 +169,9 @@ export default function NewsHubPage() {
                         ? (b.image.startsWith('http') ? b.image : `${storageUrl}/${b.image}`)
                         : 'https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop';
                     const plainExcerpt = (b.excerpt || b.content || '')
+                        .replace(/<[^>]*>/g, ' ')
                         .replace(/[#*_`>\[\]]/g, '')
+                        .replace(/\s+/g, ' ')
                         .trim();
 
                     return {
@@ -192,17 +201,19 @@ export default function NewsHubPage() {
     }, []);
 
     const allNews = useMemo(() => {
-        if (cmsNews.length === 0) return NEWS_DATABASE;
-        const cmsSlugs = new Set(cmsNews.map(n => n.slug));
-        return [...cmsNews, ...NEWS_DATABASE.filter(n => !cmsSlugs.has(n.slug))];
+        // Use 100% live CMS news once available; keep static NEWS_DATABASE strictly as empty/offline fallback
+        if (cmsNews.length > 0) return cmsNews;
+        return NEWS_DATABASE;
     }, [cmsNews]);
 
     const categoryOptions = useMemo(() => {
         const set = new Set<string>(['All']);
-        cmsNews.forEach(n => { if (n.category) set.add(n.category); });
-        CATEGORIES.forEach(c => set.add(c));
+        allNews.forEach(n => { if (n.category) set.add(n.category); });
+        if (set.size <= 1) {
+            CATEGORIES.forEach(c => set.add(c));
+        }
         return Array.from(set);
-    }, [cmsNews]);
+    }, [allNews]);
 
     const filteredNews = useMemo(() => {
         return allNews.filter(item => {
@@ -217,7 +228,7 @@ export default function NewsHubPage() {
     }, [allNews, activeCategory, searchQuery]);
 
     const featuredNews = useMemo(() => {
-        return filteredNews.find(n => String(n.id).startsWith('cms-')) || filteredNews.find(n => n.isFeatured) || filteredNews[0] || allNews[0];
+        return filteredNews.find(n => n.isFeatured) || filteredNews[0] || allNews[0];
     }, [filteredNews, allNews]);
 
     const supportingNews = useMemo(() => {

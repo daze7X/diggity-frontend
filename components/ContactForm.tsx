@@ -60,6 +60,7 @@ function ContactFormContent() {
             const recaptchaToken = await executeRecaptcha('contact');
             await api.submitLead({
                 ...formData,
+                company: formData.company.trim() || (isEn ? 'Individual' : 'Perorangan'),
                 recaptcha_token: recaptchaToken
             });
             setStatus('success');
@@ -84,20 +85,20 @@ function ContactFormContent() {
             <div className="topographic-bg pointer-events-none" />
             
             <div className="relative z-20 space-y-6 text-left">
-                <h3 className="text-2xl font-bold text-text-main">Konsultasi</h3>
+                <h3 className="text-2xl font-bold text-text-main">{isEn ? 'Consultation' : 'Konsultasi'}</h3>
                 
                 {status === 'success' ? (
                     <div className="flex flex-col items-center justify-center text-center py-10 space-y-4">
                         <div className="w-16 h-16 rounded-full bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center text-brand-blue">
                             <CheckCircle2 className="w-10 h-10" />
                         </div>
-                        <h4 className="text-lg font-semibold text-text-main">Terima Kasih!</h4>
+                        <h4 className="text-lg font-semibold text-text-main">{isEn ? 'Thank You!' : 'Terima Kasih!'}</h4>
                         <p className="text-sm text-text-gray max-w-sm">{message}</p>
                         <button
                             onClick={() => setStatus('idle')}
                             className="mt-4 px-6 py-2.5 text-sm font-semibold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-lg transition-colors cursor-pointer"
                         >
-                            Kirim Pesan Lain
+                            {isEn ? 'Send Another Message' : 'Kirim Pesan Lain'}
                         </button>
                     </div>
                 ) : (
@@ -113,7 +114,7 @@ function ContactFormContent() {
                                     required
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                    placeholder="Masukkan nama Anda"
+                                    placeholder={isEn ? 'Enter your full name' : 'Masukkan nama Anda'}
                                     className="w-full px-4 py-2.5 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-lg focus:border-brand-blue focus:outline-none text-sm text-text-main placeholder-text-muted"
                                 />
                             </div>
@@ -145,22 +146,24 @@ function ContactFormContent() {
                                     required
                                     value={formData.phone}
                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                    placeholder="Contoh: 08123456789"
+                                    placeholder={isEn ? 'e.g. +628123456789' : 'Contoh: 08123456789'}
                                     className="w-full px-4 py-2.5 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-lg focus:border-brand-blue focus:outline-none text-sm text-text-main placeholder-text-muted"
                                 />
                             </div>
 
-                            {/* Company */}
+                            {/* Company / Brand (Optional) */}
                             <div className="space-y-1">
                                 <label className="text-[10px] font-bold uppercase tracking-wider text-text-gray">
-                                    {isEn ? 'Business / Company Name' : 'Nama Bisnis / Usaha'} <span className="text-brand-blue">*</span>
+                                    {isEn ? 'Brand / Business / Company' : 'Nama Brand / Bisnis'}{' '}
+                                    <span className="text-text-muted font-medium normal-case">
+                                        ({isEn ? 'Optional' : 'Opsional'})
+                                    </span>
                                 </label>
                                 <input
                                     type="text"
-                                    required
                                     value={formData.company}
                                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                                    placeholder={isEn ? "My Awesome Store" : "Toko Berkah / PT Sukses"}
+                                    placeholder={isEn ? 'Brand / company, or leave blank if personal' : 'Nama brand/PT, atau kosongkan jika perorangan'}
                                     className="w-full px-4 py-2.5 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-lg focus:border-brand-blue focus:outline-none text-sm text-text-main placeholder-text-muted"
                                 />
                             </div>
@@ -177,7 +180,7 @@ function ContactFormContent() {
                                 rows={4}
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                placeholder="Tuliskan spesifikasi kebutuhan sistem Anda..."
+                                placeholder={isEn ? 'Describe your project or consultation needs...' : 'Tuliskan spesifikasi kebutuhan sistem Anda...'}
                                 className="w-full px-4 py-2.5 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-lg focus:border-brand-blue focus:outline-none text-sm text-text-main placeholder-text-muted"
                             ></textarea>
                         </div>
@@ -195,10 +198,10 @@ function ContactFormContent() {
                             className="flex items-center justify-center w-full px-6 py-3.5 text-base font-bold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-xl transition-all cursor-pointer disabled:bg-brand-blue/30 disabled:text-text-muted group shadow-md shadow-brand-blue/15"
                         >
                             {status === 'loading' ? (
-                                'Mengirim...'
+                                isEn ? 'Sending...' : 'Mengirim...'
                             ) : (
                                 <>
-                                    Kirim Pengajuan (Masuk CRM & WA)
+                                    {isEn ? 'Submit Inquiry' : 'Kirim Pengajuan (Masuk CRM & WA)'}
                                     <Send className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                 </>
                             )}

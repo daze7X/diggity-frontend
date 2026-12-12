@@ -158,21 +158,19 @@ export default function JobConnectPage() {
         setTalentStatus('loading');
         try {
             const token = await executeRecaptcha('talent_pool_registration');
-            const messagePayload = `[PENDAFTARAN ${talentModalType === 'pool' ? 'TALENT POOL' : 'TALENT COMMUNITY'} DIGGITY]
-Nama: ${talentForm.name}
-Email: ${talentForm.email}
-WhatsApp: ${talentForm.phone}
-Bidang Minat: ${talentForm.domain}
-Portofolio / LinkedIn / GitHub: ${talentForm.portfolioUrl}
-Catatan Tambahan: ${talentForm.note}`;
+            const portfolioLinks = talentForm.portfolioUrl
+                .split(/[\n,]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
 
-            await api.submitLead({
+            await api.submitTalentProfile({
                 name: talentForm.name,
                 email: talentForm.email,
                 phone: talentForm.phone,
-                company: 'Talent Pool Candidate',
-                service: `${talentModalType === 'pool' ? 'Talent Pool' : 'Talent Community'} - ${talentForm.domain}`,
-                message: messagePayload,
+                type: talentModalType === 'pool' ? 'talent_pool' : 'talent_community',
+                skills: talentForm.domain ? [talentForm.domain] : [],
+                portfolio_links: portfolioLinks,
+                description: talentForm.note.trim() || `Pendaftar ${talentModalType === 'pool' ? 'Talent Pool' : 'Talent Community'} — ${talentForm.domain}`,
                 recaptcha_token: token
             });
 
@@ -201,22 +199,24 @@ Catatan Tambahan: ${talentForm.note}`;
         setMentorStatus('loading');
         try {
             const token = await executeRecaptcha('mentor_registration');
-            const messagePayload = `[PENDAFTARAN MENTOR & CONTRIBUTOR DIGGITY]
-Nama: ${mentorForm.name}
-Email: ${mentorForm.email}
-WhatsApp: ${mentorForm.phone}
-Pilihan Peran: ${mentorForm.roleType}
-Bidang Keahlian: ${mentorForm.expertise}
-LinkedIn / Portofolio: ${mentorForm.portfolioUrl}
-Ringkasan Pengalaman: ${mentorForm.bio}`;
+            const expertiseList = mentorForm.expertise
+                .split(/[\n,]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+            const skills = [mentorForm.roleType, ...expertiseList].filter(Boolean);
+            const portfolioLinks = mentorForm.portfolioUrl
+                .split(/[\n,]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
 
-            await api.submitLead({
+            await api.submitTalentProfile({
                 name: mentorForm.name,
                 email: mentorForm.email,
                 phone: mentorForm.phone,
-                company: 'Individu / Calon Mentor',
-                service: `Mentor Registration - ${mentorForm.roleType}`,
-                message: messagePayload,
+                type: 'mentor',
+                skills,
+                portfolio_links: portfolioLinks,
+                description: mentorForm.bio.trim() || `Calon ${mentorForm.roleType}`,
                 recaptcha_token: token
             });
 

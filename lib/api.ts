@@ -451,19 +451,6 @@ export const api = {
     getJobConnect: (): Promise<Career[]> => fetchAPI('/careers'),
     getJobConnectBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`),
     
-    submitTalentProfile: (data: {
-        name: string;
-        email: string;
-        phone?: string;
-        type: 'individual' | 'dedicated_team';
-        skills?: string[];
-        portfolio_links?: string[];
-        description?: string;
-    }) => fetchAPI('/talent-profiles', {
-        method: 'POST',
-        body: JSON.stringify(data),
-    }),
-    
     submitLead: (data: {
         name: string;
         email: string;
@@ -473,6 +460,21 @@ export const api = {
         message: string;
         recaptcha_token?: string | null;
     }) => fetchAPI('/leads', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+
+    submitTalentProfile: (data: {
+        name: string;
+        email: string;
+        phone?: string;
+        type?: string;
+        skills?: string[];
+        portfolio_links?: string[];
+        experience_years?: number;
+        description?: string;
+        recaptcha_token?: string | null;
+    }) => fetchAPI('/talent-profiles', {
         method: 'POST',
         body: JSON.stringify(data),
     }),

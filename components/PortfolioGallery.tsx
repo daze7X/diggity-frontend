@@ -14,7 +14,8 @@ export default function PortfolioGallery({ images, coverImage, title }: Portfoli
     const [activeIndex, setActiveIndex] = useState(0);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     
-    const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage';
+    const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity';
+    const resolveImageUrl = (src: string) => (src.startsWith('http') ? src : `${storageUrl}/${src}`);
 
     // Combine gallery images or fall back to cover image
     const slideImages = images && images.length > 0 
@@ -64,7 +65,7 @@ export default function PortfolioGallery({ images, coverImage, title }: Portfoli
                         }`}
                     >
                         <Image
-                            src={`${storageUrl}/${img}`}
+                            src={resolveImageUrl(img)}
                             alt={`${title} - Slide ${idx + 1}`}
                             fill
                             priority={idx === 0}
@@ -165,7 +166,7 @@ export default function PortfolioGallery({ images, coverImage, title }: Portfoli
                     {/* Active Lightbox Image */}
                     <div className="relative w-full max-w-5xl h-[80vh] flex items-center justify-center">
                         <Image
-                            src={`${storageUrl}/${slideImages[activeIndex]}`}
+                            src={resolveImageUrl(slideImages[activeIndex])}
                             alt={`${title} - Lightbox Image`}
                             fill
                             className="object-contain"

@@ -146,7 +146,7 @@ export default function BlogList({ blogs, categories }: BlogListProps) {
                                     <div className="relative aspect-[16/9] w-full bg-neutral-950/10 dark:bg-neutral-950/40 flex items-center justify-center overflow-hidden">
                                         {featuredBlog.image ? (
                                             <Image
-                                                src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${featuredBlog.image}`}
+                                                src={featuredBlog.image.startsWith('http') ? featuredBlog.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${featuredBlog.image}`}
                                                 alt={featuredBlog.title}
                                                 fill
                                                 priority
@@ -195,7 +195,7 @@ export default function BlogList({ blogs, categories }: BlogListProps) {
                                             <div className="relative aspect-[16/10] w-full bg-neutral-950/10 dark:bg-neutral-950/40 flex items-center justify-center overflow-hidden">
                                                 {blog.image ? (
                                                     <Image
-                                                        src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${blog.image}`}
+                                                        src={blog.image.startsWith('http') ? blog.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${blog.image}`}
                                                         alt={blog.title}
                                                         fill
                                                         className="object-cover group-hover:scale-[1.03] transition-transform duration-500"

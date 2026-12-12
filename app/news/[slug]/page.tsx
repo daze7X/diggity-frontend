@@ -154,7 +154,7 @@ export default async function NewsDetailPage({ params }: Props) {
                 <div className="relative aspect-[16/9] bg-glass-bg border border-glass-border rounded-3xl overflow-hidden flex items-center justify-center shadow-lg">
                     {news.image ? (
                         <Image
-                            src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${news.image}`}
+                            src={news.image.startsWith('http') ? news.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${news.image}`}
                             alt={news.title}
                             fill
                             className="object-cover"
@@ -228,7 +228,7 @@ export default async function NewsDetailPage({ params }: Props) {
                                         <div className="relative aspect-[16/10] bg-neutral-900 border border-glass-border/40 rounded-xl overflow-hidden flex items-center justify-center">
                                             {item.image ? (
                                                 <Image
-                                                    src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${item.image}`}
+                                                    src={item.image.startsWith('http') ? item.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${item.image}`}
                                                     alt={item.title}
                                                     fill
                                                     className="object-cover transition-transform duration-500 group-hover:scale-105"

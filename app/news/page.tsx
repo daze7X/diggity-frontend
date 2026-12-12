@@ -62,7 +62,7 @@ export default async function NewsPortalPage() {
                                         <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[300px] bg-neutral-950/10 dark:bg-neutral-950/40 border-b lg:border-b-0 lg:border-r border-glass-border overflow-hidden">
                                             {featuredNews.image ? (
                                                 <Image
-                                                    src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${featuredNews.image}`}
+                                                    src={featuredNews.image.startsWith('http') ? featuredNews.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${featuredNews.image}`}
                                                     alt={featuredNews.title}
                                                     fill
                                                     priority
@@ -108,7 +108,7 @@ export default async function NewsPortalPage() {
                                                 <div className="relative aspect-[16/9] w-full bg-neutral-950/10 dark:bg-neutral-950/40 flex items-center justify-center border-b border-glass-border overflow-hidden">
                                                     {news.image ? (
                                                         <Image
-                                                            src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${news.image}`}
+                                                            src={news.image.startsWith('http') ? news.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${news.image}`}
                                                             alt={news.title}
                                                             fill
                                                             className="object-cover group-hover:scale-[1.02] transition-transform duration-500"

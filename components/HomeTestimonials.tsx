@@ -65,7 +65,7 @@ export default function HomeTestimonials({ testimonials, locale }: HomeTestimoni
                             <div className="relative w-11 h-11 rounded-full bg-brand-blue/10 flex items-center justify-center font-bold text-brand-blue text-sm overflow-hidden border border-glass-border">
                                 {active.avatar ? (
                                     <Image 
-                                        src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${active.avatar}`}
+                                        src={active.avatar.startsWith('http') ? active.avatar : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${active.avatar}`}
                                         alt={name}
                                         fill
                                         className="object-cover"

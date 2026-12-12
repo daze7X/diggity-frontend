@@ -25,7 +25,7 @@ export default function HomePortfolios({ portfolios }: HomePortfoliosProps) {
                             <div className="relative aspect-[16/10] bg-neutral-950 flex items-center justify-center border-b border-glass-border overflow-hidden">
                                 {portfolio.image ? (
                                     <Image
-                                        src={`${process.env.NEXT_PUBLIC_STORAGE_URL || 'http://127.0.0.1:8000/storage'}/${portfolio.image}`}
+                                        src={portfolio.image.startsWith('http') ? portfolio.image : `${process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity'}/${portfolio.image}`}
                                         alt={portfolio.title}
                                         fill
                                         priority={index === 0}

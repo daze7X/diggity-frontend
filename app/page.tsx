@@ -928,8 +928,8 @@ export default async function Home() {
                         {blogs.length > 0 ? (
                             blogs.map((blog) => {
                                 const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity';
-                                const imageUrl = blog.image 
-                                    ? `${storageUrl}/${blog.image}` 
+                                const imageUrl = blog.image
+                                    ? (blog.image.startsWith('http') ? blog.image : `${storageUrl}/${blog.image}`)
                                     : 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=400&q=80';
                                 return (
                                     <Link key={blog.id} href={`/insights/${blog.slug}`} className="group block space-y-4 cursor-pointer">

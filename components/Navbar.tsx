@@ -886,9 +886,9 @@ export default function Navbar() {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {featuredBlogs.map((blog) => {
                                         const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity';
-                                        const imageUrl = blog.image 
-                                            ? `${storageUrl}/${blog.image}` 
-                                            : '/placeholder-blog.jpg';
+                                        const imageUrl = blog.image
+                                            ? (blog.image.startsWith('http') ? blog.image : `${storageUrl}/${blog.image}`)
+                                            : 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop';
                                         
                                         return (
                                             <Link 

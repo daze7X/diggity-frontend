@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { getLocaleServer } from '../../lib/locale-server';
 import ScrollReveal from '../../components/ScrollReveal';
+import OutOfFramePortrait from '../../components/ui/OutOfFramePortrait';
 import SpotlightCard from '../../components/SpotlightCard';
 import { ACADEMY_PROGRAMS, ACADEMY_BENEFITS, ACADEMY_FAQ } from '../../lib/data/academy';
 import { ArrowRight, PlayCircle, BookOpen, Book, CheckCircle2, Building, Briefcase, Users, Star, Layers, Award, Rocket, MessageSquare, Globe, Workflow, Network } from 'lucide-react';
@@ -74,35 +75,15 @@ export default async function AcademyPage() {
                         </div>
                     </div>
                     
-                    {/* Visual / Image */}
-                    <div className="hidden lg:block relative w-full max-w-lg aspect-square">
-                        <style dangerouslySetInnerHTML={{__html: `
-                            @keyframes morphBlob {
-                                0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-                                50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-                                100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-                            }
-                            .animate-morph-blob {
-                                animation: morphBlob 12s ease-in-out infinite;
-                            }
-                            .animate-morph-blob-fast {
-                                animation: morphBlob 8s ease-in-out infinite reverse;
-                            }
-                        `}} />
-                        
-                        {/* Glowing backdrop matching the blob */}
-                        <div className="absolute inset-0 bg-gradient-to-tr from-blue-400 to-cyan-400 blur-2xl opacity-30 animate-morph-blob-fast scale-105 pointer-events-none" />
-                        
-                        {/* Main Image Blob */}
-                        <div className="absolute inset-0 border-2 border-white/20 shadow-[0_0_80px_rgba(0,0,0,0.3)] overflow-hidden animate-morph-blob relative group">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-brand-blue/30 to-transparent z-10 opacity-70 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none" />
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img 
-                                src="/images/saas_hero.jpg" 
-                                alt="Diggity Academy Training"
-                                className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700" 
-                            />
-                        </div>
+                    {/* Visual / Image - Mekari-Style Out-of-Frame Duo Portrait */}
+                    <div className="w-full lg:w-[46%] flex justify-center lg:justify-end">
+                        <OutOfFramePortrait
+                            src="/images/hero-academy-cutout.webp?v=2"
+                            alt={locale === 'en' ? 'Diggity Academy Mentor and Learner' : 'Mentor dan Peserta Diggity Academy'}
+                            accentTitle={locale === 'en' ? 'Industry Practitioner Mentors' : 'Mentor Praktisi Industri'}
+                            accentSubtitle={locale === 'en' ? 'Project-based curriculum' : 'Kurikulum berbasis proyek nyata'}
+                            variant="duo"
+                        />
                     </div>
                 </div>
             </section>

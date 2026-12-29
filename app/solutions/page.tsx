@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import SpotlightCard from '../../components/SpotlightCard';
 import ScrollReveal from '../../components/ScrollReveal';
+import OutOfFramePortrait from '../../components/ui/OutOfFramePortrait';
 import FaqAccordion from '../../components/FaqAccordion';
 import PortfolioList from '../../components/PortfolioList';
 import { api, Service, Faq } from '../../lib/api';
@@ -260,47 +261,15 @@ export default async function SolutionsPage() {
                         </div>
                     </div>
                     
-                    {/* Right Illustration - Morphing Water Blob */}
-                    <div className="hidden lg:block relative w-full max-w-lg aspect-square">
-                        <style dangerouslySetInnerHTML={{__html: `
-                            @keyframes morphBlob {
-                                0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-                                50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-                                100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-                            }
-                            .animate-morph-blob {
-                                animation: morphBlob 12s ease-in-out infinite;
-                            }
-                            .animate-morph-blob-fast {
-                                animation: morphBlob 8s ease-in-out infinite reverse;
-                            }
-                        `}} />
-                        
-                        {/* Glowing backdrop matching the blob */}
-                        <div className="absolute inset-0 bg-gradient-to-tr from-brand-blue to-violet-500 blur-2xl opacity-40 animate-morph-blob-fast scale-105 pointer-events-none" />
-                        
-                        {/* Main Image Blob */}
-                        <div className="absolute inset-0 border-2 border-white/20 shadow-[0_0_80px_rgba(0,0,0,0.3)] overflow-hidden animate-morph-blob relative group">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-brand-blue/30 to-transparent z-10 opacity-70 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none" />
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img 
-                                src="/images/saas_hero.jpg" 
-                                alt="Digital Solutions Ecosystem"
-                                className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700" 
-                            />
-
-                        </div>
-
-                        {/* Floating Elements acting as satellites */}
-                        <div className="absolute top-10 -left-6 w-14 h-14 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl flex items-center justify-center shadow-xl animate-float" style={{ animationDelay: '0s' }}>
-                            <Code2 className="w-6 h-6 text-white" />
-                        </div>
-                        <div className="absolute bottom-12 -right-4 w-16 h-16 bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] flex items-center justify-center shadow-xl animate-float" style={{ animationDelay: '1.5s' }}>
-                            <Cloud className="w-7 h-7 text-white" />
-                        </div>
-                        <div className="absolute -top-4 right-16 w-12 h-12 bg-emerald-500/30 backdrop-blur-xl border border-emerald-500/40 rounded-full flex items-center justify-center shadow-xl animate-float" style={{ animationDelay: '3s' }}>
-                            <ShieldCheck className="w-5 h-5 text-white" />
-                        </div>
+                    {/* Right Visual - Mekari-Style Out-of-Frame Studio Portrait */}
+                    <div className="w-full lg:w-[46%] flex justify-center lg:justify-end">
+                        <OutOfFramePortrait
+                            src="/images/hero-solutions-cutout.webp?v=4"
+                            alt={locale === 'en' ? 'Diggity Enterprise Solutions Consultant' : 'Konsultan Solusi Enterprise Diggity'}
+                            accentTitle={locale === 'en' ? '56+ Integrated Services' : '56+ Layanan Terintegrasi'}
+                            accentSubtitle={locale === 'en' ? 'Dedicated consulting team' : 'Tim konsultan berpengalaman'}
+                            variant="single"
+                        />
                     </div>
                 </div>
             </div>

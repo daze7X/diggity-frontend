@@ -7,6 +7,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { useAuth } from '../../../context/AuthContext';
 import ScrollReveal from '../../../components/ScrollReveal';
 import SpotlightCard from '../../../components/SpotlightCard';
+import { DetailPageSkeleton } from '../../../components/ui/PageSkeleton';
 import { api, Career } from '../../../lib/api';
 import { CAREERS_DATABASE, HIRING_PROCESS, normalizeCareer } from '../../../lib/careers-data';
 import { executeRecaptcha } from '../../../lib/recaptcha';
@@ -199,14 +200,7 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
     };
 
     if (loadingJob || !job) {
-        return (
-            <div className="min-h-screen pt-36 pb-20 flex items-center justify-center bg-bg-canvas">
-                <div className="text-center space-y-3">
-                    <div className="w-10 h-10 border-4 border-brand-blue border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="text-xs font-bold text-text-gray font-mono">Memuat detail lowongan kerja...</p>
-                </div>
-            </div>
-        );
+        return <DetailPageSkeleton />;
     }
 
     const statusBadge = {

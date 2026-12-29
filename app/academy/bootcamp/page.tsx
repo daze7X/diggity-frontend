@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
 import SpotlightCard from '../../../components/SpotlightCard';
+import { CardGridSkeleton } from '../../../components/ui/PageSkeleton';
 import { 
     ArrowRight, BookOpen, Briefcase, Users, LayoutTemplate, 
     MonitorPlay, FileCode2, MessagesSquare, Trophy, 
@@ -282,10 +283,7 @@ export default function BootcampLandingPage() {
 
                     {/* Bootcamp Cards */}
                     {loading ? (
-                        <div className="py-20 text-center">
-                            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-blue mx-auto mb-4"></div>
-                            <p className="text-text-gray">{locale === 'en' ? 'Loading bootcamps...' : 'Memuat bootcamp...'}</p>
-                        </div>
+                        <CardGridSkeleton count={6} columns={3} aspect="video" />
                     ) : courses.length === 0 ? (
                         <div className="py-20 text-center">
                             <p className="text-text-gray">{locale === 'en' ? 'No bootcamps available right now.' : 'Belum ada bootcamp yang tersedia.'}</p>

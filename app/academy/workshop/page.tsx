@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { CardGridSkeleton } from '../../../components/ui/PageSkeleton';
 import { 
     Wrench, Clock, Users, Briefcase, Search, ArrowRight, 
     PlayCircle, Code, Layers, FileCode2, Target, Calendar, BookOpen, CheckCircle2
@@ -183,9 +184,7 @@ export default function WorkshopPage() {
                     </div>
 
                     {loading ? (
-                        <div className="flex justify-center py-20">
-                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-blue"></div>
-                        </div>
+                        <CardGridSkeleton count={6} columns={3} aspect="video" />
                     ) : filteredPrograms.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredPrograms.map((p: any, idx: number) => (

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../../context/LanguageContext';
 import ScrollReveal from '../../../../components/ScrollReveal';
+import { DetailPageSkeleton } from '../../../../components/ui/PageSkeleton';
 import { 
     PlayCircle, Star, Users, Clock, BookOpen, CheckCircle2, 
     Award, MonitorSmartphone, ChevronDown, ChevronRight, MessageSquare
@@ -40,11 +41,7 @@ export default function CourseDetailPage({ params }: { params: { slug: string } 
     };
 
     if (loading) {
-        return (
-            <div className="min-h-screen bg-bg-canvas pt-32 pb-12 flex items-center justify-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-blue"></div>
-            </div>
-        );
+        return <DetailPageSkeleton />;
     }
 
     if (!course) {

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { HorizontalListSkeleton } from '../../../components/ui/PageSkeleton';
 import { 
     Mic, Search, ArrowRight, Calendar, MapPin, Users, 
     Lightbulb, PlayCircle, Network, ArrowUpRight, CheckCircle2
@@ -122,9 +123,7 @@ export default function SeminarPage() {
                     </div>
 
                     {loading ? (
-                        <div className="flex justify-center py-20">
-                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-blue"></div>
-                        </div>
+                        <HorizontalListSkeleton count={4} />
                     ) : filteredPrograms.length > 0 ? (
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             {filteredPrograms.map((p: any, idx: number) => (

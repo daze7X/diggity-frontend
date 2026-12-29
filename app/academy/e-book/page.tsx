@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { CardGridSkeleton } from '../../../components/ui/PageSkeleton';
 import { 
     Book, Download, Smartphone, Star, Search, ArrowRight, 
     Library, LayoutTemplate, BookOpen, FileText, CheckCircle2, Target
@@ -143,9 +144,7 @@ export default function EBookPage() {
                     </div>
 
                     {loading ? (
-                        <div className="flex justify-center py-20">
-                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-blue"></div>
-                        </div>
+                        <CardGridSkeleton count={8} columns={4} aspect="portrait" />
                     ) : filteredPrograms.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                             {filteredPrograms.map((p: any, idx: number) => (

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
 import SpotlightCard from '../../../components/SpotlightCard';
+import { CardGridSkeleton } from '../../../components/ui/PageSkeleton';
 import { 
     ArrowRight, PlayCircle, Clock, Award, MessageSquare, 
     MonitorSmartphone, Star, Search, Filter, BookOpen,
@@ -411,11 +412,7 @@ export default function OnlineCourseLandingPage() {
 
                     {/* Course Cards Grid (Digital Marketplace Layout) */}
                     {loading ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {[1, 2, 3, 4, 5, 6].map(i => (
-                                <div key={i} className="h-96 rounded-3xl bg-glass-bg animate-pulse border border-glass-border" />
-                            ))}
-                        </div>
+                        <CardGridSkeleton count={6} columns={3} aspect="video" />
                     ) : filteredCourses.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredCourses.map((course: any, idx: number) => {

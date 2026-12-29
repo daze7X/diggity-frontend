@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import InteractiveSpotlight from "../components/InteractiveSpotlight";
 import WhatsAppButton from "../components/WhatsAppButton";
 import BackToTop from "../components/BackToTop";
+import RouteScrollReset from "../components/RouteScrollReset";
 import { api } from "../lib/api";
 import Script from "next/script";
 import AnalyticsTracker from "../components/AnalyticsTracker";
@@ -73,7 +74,7 @@ export default async function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased transition-colors duration-300`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-300`}
       suppressHydrationWarning
     >
       <head>
@@ -113,7 +114,7 @@ export default async function RootLayout({
         />
         <AnalyticsTracker />
       </head>
-      <body className="min-h-full flex flex-col text-text-main transition-colors duration-300">
+      <body className="min-h-screen flex flex-col text-text-main transition-colors duration-300">
         <NextTopLoader color="#3b82f6" showSpinner={false} height={3} shadow="0 0 10px #3b82f6,0 0 5px #3b82f6" />
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <noscript>
@@ -134,11 +135,12 @@ export default async function RootLayout({
 
         <AuthProvider>
           <LanguageProvider>
+            <RouteScrollReset />
             <Navbar />
-            <main className="flex-grow">{children}</main>
+            <main className="flex-grow min-h-screen">{children}</main>
             <Footer />
             <BackToTop />
-              <WhatsAppButton />
+            <WhatsAppButton />
           </LanguageProvider>
         </AuthProvider>
       </body>

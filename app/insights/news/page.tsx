@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { CardGridSkeleton } from '../../../components/ui/PageSkeleton';
 import { api, Blog } from '../../../lib/api';
 import { Search, ArrowRight, Calendar, Tag, Radio, Clock, ChevronRight } from 'lucide-react';
 
@@ -134,6 +135,7 @@ export default function NewsHubPage() {
     const [activeCategory, setActiveCategory] = useState('All');
     const [visibleCount, setVisibleCount] = useState(5);
     const [cmsNews, setCmsNews] = useState<NewsItem[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         let isMounted = true;
@@ -195,6 +197,9 @@ export default function NewsHubPage() {
             })
             .catch(() => {
                 // Keep static fallback NEWS_DATABASE when API is unavailable
+            })
+            .finally(() => {
+                if (isMounted) setIsLoading(false);
             });
 
         return () => { isMounted = false; };
@@ -316,7 +321,9 @@ export default function NewsHubPage() {
                     </span>
                 </ScrollReveal>
 
-                {filteredNews.length === 0 ? (
+                {isLoading ? (
+                    <CardGridSkeleton count={6} columns={3} aspect="wide" />
+                ) : filteredNews.length === 0 ? (
                     <div className="py-20 text-center bg-white dark:bg-glass-bg border border-glass-border rounded-3xl">
                         <p className="text-text-gray font-medium mb-4">
                             {locale === 'en' ? 'No news found matching your search.' : 'Tidak ada berita yang cocok dengan kriteria pencarian Anda.'}

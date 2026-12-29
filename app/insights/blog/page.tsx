@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { useLanguage } from '../../../context/LanguageContext';
 import ScrollReveal from '../../../components/ScrollReveal';
+import { CardGridSkeleton, CatalogPageSkeleton } from '../../../components/ui/PageSkeleton';
 import { api, Blog } from '../../../lib/api';
 import { Search, ArrowRight, Clock, User, ChevronRight, Mail, Tag, CheckCircle2 } from 'lucide-react';
 
@@ -246,7 +247,9 @@ function BlogHubContent() {
                     </h2>
                 </div>
 
-                {displayedBlogs.length > 0 ? (
+                {isLoading ? (
+                    <CardGridSkeleton count={8} columns={4} aspect="wide" />
+                ) : displayedBlogs.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                         {displayedBlogs.map((blog) => {
                             const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || 'https://yspcisyxfmxguqybhxam.supabase.co/storage/v1/object/public/diggity';
@@ -316,7 +319,7 @@ function BlogHubContent() {
 
 export default function BlogHubPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen pt-36 text-center text-text-muted">Loading blog...</div>}>
+        <Suspense fallback={<CatalogPageSkeleton />}>
             <BlogHubContent />
         </Suspense>
     );

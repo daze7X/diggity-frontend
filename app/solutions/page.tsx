@@ -449,7 +449,7 @@ export default async function SolutionsPage() {
                                     : 'Ceritakan tantangan Anda dan tim kami akan merancang solusi kustom yang tepat.'}
                             </p>
                             <Link
-                                href="/#contact"
+                                href="/contact"
                                 className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-xl transition-all shadow-lg shadow-brand-blue/20"
                             >
                                 {locale === 'en' ? 'Consult for Free' : 'Konsultasi Gratis'}

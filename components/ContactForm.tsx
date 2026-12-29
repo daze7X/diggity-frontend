@@ -25,9 +25,18 @@ function ContactFormContent() {
     const searchParams = useSearchParams();
     const packageParam = searchParams.get('package');
     const bundleParam = searchParams.get('bundle');
+    const serviceParam = searchParams.get('service');
 
     useEffect(() => {
-        if (bundleParam) {
+        if (serviceParam) {
+            setFormData(prev => ({
+                ...prev,
+                service: serviceParam,
+                message: prev.message || (isEn
+                    ? `Hello Diggity, I would like to consult regarding "${serviceParam}". Please contact me.`
+                    : `Halo Diggity, saya ingin berkonsultasi mengenai layanan "${serviceParam}". Mohon hubungi saya.`)
+            }));
+        } else if (bundleParam) {
             const bundleTitle = bundleParam.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
             setFormData(prev => ({
                 ...prev,
@@ -51,7 +60,7 @@ function ContactFormContent() {
                 message: prefilledMessage,
             }));
         }
-    }, [packageParam, bundleParam, isEn]);
+    }, [packageParam, bundleParam, serviceParam, isEn]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();

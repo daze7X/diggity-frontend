@@ -185,9 +185,6 @@ export default function InsightsHubPage() {
                                 <Star className="w-32 h-32" />
                             </div>
                             <div className="relative z-10 flex flex-col h-full">
-                                <div className="inline-flex px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-6 w-fit backdrop-blur-sm">
-                                    {isEn ? 'FEATURED INSIGHT' : 'ARTIKEL UNGGULAN'}
-                                </div>
                                 <h3 className="text-2xl font-black mb-3 line-clamp-2">
                                     {featuredBlog ? featuredBlog.title : '5 Teknologi Web Modern Terbaik di Tahun 2026'}
                                 </h3>

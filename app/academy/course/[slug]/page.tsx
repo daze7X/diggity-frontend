@@ -87,9 +87,9 @@ export default function CourseDetailPage({ params }: { params: { slug: string } 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                         <div className="lg:col-span-8">
                             {course.badge && (
-                                <span className="inline-block px-3 py-1 bg-yellow-400 text-black text-xs font-black rounded-lg shadow-sm uppercase tracking-wider mb-6">
+                                <p className="text-xs font-bold text-blue-300 uppercase tracking-wider mb-3">
                                     {course.badge}
-                                </span>
+                                </p>
                             )}
                             <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
                                 {course.title}

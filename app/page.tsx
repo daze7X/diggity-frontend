@@ -243,13 +243,8 @@ export default async function Home() {
                         <ScrollReveal animation="fade-up" delay={100}>
                             <SpotlightCard className="p-8 space-y-6 flex flex-col justify-between text-left h-full group hover:border-brand-blue/30 transition-all duration-300">
                                 <div className="space-y-4">
-                                    <div className="flex items-center justify-between">
-                                        <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
-                                            <Cpu className="w-6 h-6" />
-                                        </div>
-                                        <span className="px-2.5 py-1 bg-brand-blue/10 text-brand-blue text-[10px] font-bold rounded-full uppercase tracking-wider">
-                                            BUILD · GROW
-                                        </span>
+                                    <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
+                                        <Cpu className="w-6 h-6" />
                                     </div>
                                     <h3 className="text-xl font-bold text-text-main">SOLUTIONS</h3>
                                     <p className="text-sm text-text-gray leading-relaxed">
@@ -269,13 +264,8 @@ export default async function Home() {
                         <ScrollReveal animation="fade-up" delay={200}>
                             <SpotlightCard className="p-8 space-y-6 flex flex-col justify-between text-left h-full group hover:border-brand-blue/30 transition-all duration-300">
                                 <div className="space-y-4">
-                                    <div className="flex items-center justify-between">
-                                        <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
-                                            <Layers className="w-6 h-6" />
-                                        </div>
-                                        <span className="px-2.5 py-1 bg-brand-blue/10 text-brand-blue text-[10px] font-bold rounded-full uppercase tracking-wider">
-                                            SCALE
-                                        </span>
+                                    <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
+                                        <Layers className="w-6 h-6" />
                                     </div>
                                     <h3 className="text-xl font-bold text-text-main">PRODUCTS</h3>
                                     <p className="text-sm text-text-gray leading-relaxed">
@@ -295,13 +285,8 @@ export default async function Home() {
                         <ScrollReveal animation="fade-up" delay={300}>
                             <SpotlightCard className="p-8 space-y-6 flex flex-col justify-between text-left h-full group hover:border-brand-blue/30 transition-all duration-300">
                                 <div className="space-y-4">
-                                    <div className="flex items-center justify-between">
-                                        <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
-                                            <GraduationCap className="w-6 h-6" />
-                                        </div>
-                                        <span className="px-2.5 py-1 bg-brand-blue/10 text-brand-blue text-[10px] font-bold rounded-full uppercase tracking-wider">
-                                            EMPOWER
-                                        </span>
+                                    <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform">
+                                        <GraduationCap className="w-6 h-6" />
                                     </div>
                                     <h3 className="text-xl font-bold text-text-main">ACADEMY</h3>
                                     <p className="text-sm text-text-gray leading-relaxed">
@@ -492,9 +477,6 @@ export default async function Home() {
                         <ScrollReveal animation="slide-right">
                             <div className="space-y-8">
                                 <div className="space-y-4">
-                                    <span className="inline-block px-3 py-1 bg-brand-blue/20 text-blue-400 text-[10px] font-bold rounded-full uppercase tracking-widest border border-brand-blue/30">
-                                        Diggity Academy
-                                    </span>
                                     <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
                                         Learn. Build Skills. <br/>
                                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
@@ -814,13 +796,8 @@ export default async function Home() {
                         {/* Track 1: Institutional Partnership */}
                         <SpotlightCard className="p-8 space-y-6 flex flex-col justify-between border border-glass-border">
                             <div className="space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue">
-                                        <Handshake className="w-6 h-6" />
-                                    </div>
-                                    <span className="px-3 py-1 bg-brand-blue/10 text-brand-blue text-[10px] font-bold rounded-full uppercase tracking-wider">
-                                        {locale === 'en' ? 'B2B Track' : 'Jalur Kemitraan'}
-                                    </span>
+                                <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue">
+                                    <Handshake className="w-6 h-6" />
                                 </div>
                                 <div className="space-y-2">
                                     <h3 className="text-xl font-bold text-text-main">
@@ -849,13 +826,8 @@ export default async function Home() {
                         {/* Track 2: Referral Program */}
                         <SpotlightCard className="p-8 space-y-6 flex flex-col justify-between border border-glass-border bg-gradient-to-br from-emerald-500/5 to-transparent">
                             <div className="space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                                        <Sparkles className="w-6 h-6" />
-                                    </div>
-                                    <span className="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold rounded-full uppercase tracking-wider">
-                                        {locale === 'en' ? 'Incentive Track' : 'Jalur Referral'}
-                                    </span>
+                                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                                    <Sparkles className="w-6 h-6" />
                                 </div>
                                 <div className="space-y-2">
                                     <h3 className="text-xl font-bold text-text-main">

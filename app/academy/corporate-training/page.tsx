@@ -244,7 +244,7 @@ export default function CorporateTrainingPage() {
                                     </li>
                                 ))}
                             </ul>
-                            <Link href="#contact" className="inline-flex px-8 py-4 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-bold transition-all">
+                            <Link href="/contact?service=Corporate%20Training" className="inline-flex px-8 py-4 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-bold transition-all">
                                 {locale === 'en' ? 'Request Custom Training' : 'Konsultasikan Custom Training'}
                             </Link>
                         </ScrollReveal>

@@ -186,7 +186,7 @@ export default async function SolutionCategoryPage({ params }: PageProps) {
                         </p>
                         <div className="flex flex-wrap gap-3 pt-6">
                             <Link
-                                href="/#contact"
+                                href="/contact"
                                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-xl transition-all shadow-lg shadow-brand-blue/20"
                             >
                                 {locale === 'en' ? 'Get a Free Consultation' : 'Konsultasi Gratis'}
@@ -304,7 +304,7 @@ export default async function SolutionCategoryPage({ params }: PageProps) {
                             </div>
                             <div className="flex flex-wrap gap-4 md:justify-end">
                                 <Link
-                                    href="/#contact"
+                                    href="/contact"
                                     className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-xl transition-all shadow-xl shadow-brand-blue/20 hover:-translate-y-1"
                                 >
                                     {locale === 'en' ? 'Start a Project' : 'Mulai Proyek Sekarang'}

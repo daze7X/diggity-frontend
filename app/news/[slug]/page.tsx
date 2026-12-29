@@ -131,9 +131,6 @@ export default async function NewsDetailPage({ params }: Props) {
 
                 {/* Article Header */}
                 <div className="space-y-4 text-left">
-                    <span className="inline-block px-3 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 rounded-full text-xs font-bold uppercase tracking-wider">
-                        {locale === 'en' ? 'Official News' : 'Berita Resmi'}
-                    </span>
                     <h1 className="text-3xl md:text-5xl font-black text-text-main tracking-tight leading-tight">
                         {news.title}
                     </h1>

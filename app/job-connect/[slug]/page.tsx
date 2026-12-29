@@ -203,15 +203,21 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
         return <DetailPageSkeleton />;
     }
 
-    const statusBadge = {
-        open: { label: 'Dibuka', color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' },
-        closing_soon: { label: 'Segera Ditutup', color: 'bg-amber-500/10 text-amber-600 border-amber-500/20' },
-        closed: { label: 'Ditutup', color: 'bg-slate-500/10 text-slate-500 border-slate-500/20' }
+    const statusMeta = {
+        open: { label: 'Dibuka', text: 'text-emerald-600 dark:text-emerald-400', dot: 'bg-emerald-500' },
+        closing_soon: { label: 'Segera Ditutup', text: 'text-amber-600 dark:text-amber-400', dot: 'bg-amber-500' },
+        closed: { label: 'Ditutup', text: 'text-slate-500', dot: 'bg-slate-400' }
     }[job.status || 'open'];
 
     const salaryString = job.salary_min && job.salary_max
-        ? `Rp${Number(job.salary_min).toLocaleString('id-ID')} – Rp${Number(job.salary_max).toLocaleString('id-ID')} / bulan`
-        : 'Kompetitif (Sesuai Pengalaman)';
+        ? `Rp ${Number(job.salary_min).toLocaleString('id-ID')} – Rp ${Number(job.salary_max).toLocaleString('id-ID')}`
+        : 'Kompetitif';
+
+    const salaryNote = job.salary_min && job.salary_max
+        ? 'Per bulan (gross)'
+        : 'Sesuai pengalaman & portofolio';
+
+    const workArrangementLabel = job.location || 'Hybrid / Remote';
 
     // Similar jobs: other jobs from live CMS (or fallback database)
     const similarJobs = allCareers
@@ -219,92 +225,167 @@ export default function JobDetailPage({ params }: { params: Promise<{ slug: stri
         .slice(0, 3);
 
     return (
-        <div className="min-h-screen bg-bg-canvas pt-28 pb-20 overflow-hidden relative text-left">
+        <div className="min-h-screen bg-bg-canvas pt-28 pb-20 overflow-x-clip relative text-left">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 relative z-10 space-y-10">
                 
                 {/* 01. BREADCRUMB */}
-                <nav className="flex items-center gap-2 text-xs font-bold text-text-gray overflow-x-auto whitespace-nowrap pb-2">
+                <nav className="flex items-center gap-2 text-xs font-bold text-text-gray overflow-x-auto whitespace-nowrap pb-1">
                     <Link href="/" className="hover:text-brand-blue transition-colors">Home</Link>
-                    <ChevronRight className="w-3 h-3 text-text-gray/50" />
-                    <Link href="/careers" className="hover:text-brand-blue transition-colors">Karier</Link>
-                    <ChevronRight className="w-3 h-3 text-text-gray/50" />
-                    <span className="text-brand-blue truncate max-w-[240px]">{job.title}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-text-gray/50 shrink-0" />
+                    <Link href="/job-connect" className="hover:text-brand-blue transition-colors">Karier</Link>
+                    <ChevronRight className="w-3.5 h-3.5 text-text-gray/50 shrink-0" />
+                    <span className="text-brand-blue truncate max-w-[260px]">{job.title}</span>
                 </nav>
 
                 {/* 01. HEADER LOWONGAN (HERO CARD) */}
                 <ScrollReveal animation="fade-up">
-                    <div className="bg-white dark:bg-glass-bg border border-glass-border rounded-3xl p-6 md:p-10 shadow-sm space-y-6">
-                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                            <div className="space-y-2 max-w-2xl">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="px-3 py-1 rounded-md bg-brand-blue/10 text-brand-blue text-[11px] font-black uppercase tracking-wider">
+                    <div className="bg-white dark:bg-glass-bg border border-glass-border rounded-3xl p-6 md:p-10 shadow-sm space-y-8">
+                        {/* Top Row: Badges, Title, Company Meta & Primary CTA */}
+                        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                            <div className="space-y-3 max-w-3xl">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-bold">
+                                    <span className="text-brand-blue uppercase tracking-wider font-black">
                                         {job.department}
                                     </span>
-                                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-black ${statusBadge.color}`}>
-                                        <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
-                                        {statusBadge.label}
+                                    <span className="text-text-gray/40">•</span>
+                                    <span className={`inline-flex items-center gap-1.5 font-extrabold ${statusMeta.text}`}>
+                                        <span className={`w-2 h-2 rounded-full ${statusMeta.dot}`} />
+                                        {statusMeta.label}
                                     </span>
+                                    {job.closing_date && (
+                                        <>
+                                            <span className="text-text-gray/40">•</span>
+                                            <span className="inline-flex items-center gap-1.5 text-text-gray">
+                                                <Calendar className="w-3.5 h-3.5 text-brand-blue" />
+                                                Tutup: {job.closing_date}
+                                            </span>
+                                        </>
+                                    )}
                                 </div>
-                                <h1 className="text-2xl md:text-4xl lg:text-5xl font-black text-text-main leading-tight">
+                                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-text-main leading-tight tracking-tight">
                                     {job.title}
                                 </h1>
-                                <p className="text-xs md:text-sm font-bold text-text-gray">
-                                    CV Sinergi Cita Digital — Diggity • Dibuat pada 3 hari yang lalu • Ditutup pada {job.closing_date}
-                                </p>
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm font-semibold text-text-gray">
+                                    <span className="inline-flex items-center gap-1.5 text-text-main font-bold">
+                                        <Building2 className="w-4 h-4 text-brand-blue shrink-0" />
+                                        CV Sinergi Cita Digital — Diggity
+                                    </span>
+                                    <span className="text-text-gray/40">•</span>
+                                    <span>Proses seleksi transparan &amp; terarah</span>
+                                </div>
                             </div>
                             
-                            {/* Sticky desktop action button */}
-                            <div className="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3 shrink-0">
+                            {/* Primary CTA */}
+                            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0 pt-1">
                                 <button
                                     onClick={scrollToForm}
-                                    className="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-black text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                                    className="px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-dark text-white font-black text-sm transition-all shadow-lg shadow-brand-blue/20 flex items-center justify-center gap-2 cursor-pointer hover:-translate-y-0.5"
                                 >
                                     <Send className="w-4 h-4" />
                                     <span>Lamar Sekarang</span>
                                 </button>
-                                <span className="text-[11px] text-text-gray font-medium">
-                                    Proses seleksi transparan &amp; cepat
+                                <span className="text-[11px] text-text-gray font-medium text-center lg:text-right">
+                                    Respon tim HR maksimal 3–5 hari kerja
                                 </span>
                             </div>
                         </div>
 
-                        {/* Metadata Grid (Chips Sesuai Brief) */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-6 border-t border-glass-border">
-                            <div className="space-y-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Jenis Pekerjaan</span>
-                                <span className="text-xs md:text-sm font-bold text-text-main flex items-center gap-1.5">
-                                    <Clock className="w-3.5 h-3.5 text-brand-blue shrink-0" /> {job.type}
-                                </span>
+                        {/* Structured Metadata Cards (Clean 3x2 Grid — Spacious & Balanced) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-6 border-t border-glass-border">
+                            {/* Highlighted Compensation Card */}
+                            <div className="p-4 rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <DollarSign className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-emerald-700/80 dark:text-emerald-400/90 uppercase tracking-wider block">
+                                        Estimasi Gaji
+                                    </span>
+                                    <p className="text-sm font-black text-emerald-700 dark:text-emerald-300 tabular-nums leading-snug">
+                                        {salaryString}
+                                    </p>
+                                    <span className="text-[11px] font-medium text-text-gray block">
+                                        {salaryNote}
+                                    </span>
+                                </div>
                             </div>
-                            <div className="space-y-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Preferensi Kerja</span>
-                                <span className="text-xs md:text-sm font-bold text-text-main flex items-center gap-1.5">
-                                    <MapPin className="w-3.5 h-3.5 text-brand-blue shrink-0" /> {job.location}
-                                </span>
+
+                            {/* Jenis Pekerjaan */}
+                            <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-glass-border flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                    <Clock className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-text-gray uppercase tracking-wider block">
+                                        Jenis Pekerjaan
+                                    </span>
+                                    <p className="text-sm font-bold text-text-main leading-snug">
+                                        {job.type}
+                                    </p>
+                                    <span className="text-[11px] font-medium text-text-gray block">
+                                        Status kontrak &amp; jam kerja
+                                    </span>
+                                </div>
                             </div>
-                            <div className="space-y-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Level Posisi</span>
-                                <span className="text-xs md:text-sm font-bold text-text-main flex items-center gap-1.5">
-                                    <Briefcase className="w-3.5 h-3.5 text-brand-blue shrink-0" /> {job.level}
-                                </span>
+
+                            {/* Preferensi Kerja / Lokasi */}
+                            <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-glass-border flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                    <MapPin className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-text-gray uppercase tracking-wider block">
+                                        Preferensi &amp; Lokasi Kerja
+                                    </span>
+                                    <p className="text-sm font-bold text-text-main leading-snug">
+                                        {workArrangementLabel}
+                                    </p>
+                                </div>
                             </div>
-                            <div className="space-y-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Bidang Pekerjaan</span>
-                                <span className="text-xs md:text-sm font-bold text-text-main flex items-center gap-1.5">
-                                    <Building2 className="w-3.5 h-3.5 text-brand-blue shrink-0" /> {job.department}
-                                </span>
+
+                            {/* Level Posisi */}
+                            <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-glass-border flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                    <Briefcase className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-text-gray uppercase tracking-wider block">
+                                        Level Posisi
+                                    </span>
+                                    <p className="text-sm font-bold text-text-main leading-snug">
+                                        {job.level}
+                                    </p>
+                                </div>
                             </div>
-                            <div className="space-y-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Pendidikan Min</span>
-                                <span className="text-xs md:text-sm font-bold text-text-main flex items-center gap-1.5">
-                                    <GraduationCap className="w-3.5 h-3.5 text-brand-blue shrink-0" /> {job.education || 'D3 / S1 Terkait'}
-                                </span>
+
+                            {/* Bidang Pekerjaan */}
+                            <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-glass-border flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                    <Building2 className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-text-gray uppercase tracking-wider block">
+                                        Bidang / Departemen
+                                    </span>
+                                    <p className="text-sm font-bold text-text-main leading-snug">
+                                        {job.department}
+                                    </p>
+                                </div>
                             </div>
-                            <div className="space-y-1 col-span-2 sm:col-span-1">
-                                <span className="text-[10px] font-bold text-text-gray uppercase tracking-wider block">Estimasi Gaji</span>
-                                <span className="text-xs md:text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                                    <DollarSign className="w-3.5 h-3.5 shrink-0" /> {salaryString}
-                                </span>
+
+                            {/* Pendidikan Minimal */}
+                            <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-glass-border flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                    <GraduationCap className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                    <span className="text-[10px] font-black text-text-gray uppercase tracking-wider block">
+                                        Pendidikan Minimal
+                                    </span>
+                                    <p className="text-sm font-bold text-text-main leading-snug">
+                                        {job.education || 'D3 / S1 atau setara'}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>

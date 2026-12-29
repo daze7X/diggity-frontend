@@ -111,9 +111,6 @@ export default function CertificationPage() {
                         ].map((scheme, i) => (
                             <ScrollReveal key={i} animation="fade-up" delay={i * 100}>
                                 <div className="p-8 rounded-3xl bg-white dark:bg-glass-bg border border-glass-border hover:border-brand-blue/50 transition-all h-full flex flex-col">
-                                    <div className="inline-flex px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-bold mb-4 w-fit">
-                                        BNSP Certification
-                                    </div>
                                     <h3 className="text-xl font-bold text-text-main mb-3">{scheme.title}</h3>
                                     <p className="text-text-gray font-medium mb-6 text-sm flex-1">{scheme.desc}</p>
                                     <div className="space-y-2 pt-4 border-t border-glass-border">

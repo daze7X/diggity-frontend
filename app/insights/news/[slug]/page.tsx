@@ -204,9 +204,9 @@ export default function NewsDetailPage({ params }: { params: Promise<{ slug: str
 
                 {/* 02. JUDUL BERITA */}
                 <ScrollReveal animation="fade-up" className="mb-6">
-                    <div className="inline-flex px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 font-black text-xs uppercase tracking-widest mb-4">
+                    <p className="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-3">
                         {news.category}
-                    </div>
+                    </p>
                     <h1 className="text-3xl md:text-5xl font-black text-text-main leading-tight mb-6">
                         {news.title}
                     </h1>

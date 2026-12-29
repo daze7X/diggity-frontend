@@ -147,9 +147,9 @@ export default async function BlogDetail({ params }: Props) {
                 {/* 1. JUDUL & 2. METADATA (Urutan Sesuai Brief 3.2) */}
                 <div className="space-y-4">
                     {blog.category && (
-                        <span className="inline-block px-3 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <p className="text-xs font-bold text-brand-blue uppercase tracking-wider">
                             {blog.category.name}
-                        </span>
+                        </p>
                     )}
                     <h1 className="text-3xl md:text-5xl font-black text-text-main tracking-tight leading-tight">
                         {blog.title}

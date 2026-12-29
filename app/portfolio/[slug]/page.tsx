@@ -71,13 +71,16 @@ export default async function PortfolioDetail({ params }: Props) {
 
                 {/* 2. Project Overview (Header) */}
                 <div className="space-y-4 text-left">
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-bold">
                         {portfolio.category && (
-                            <span className="inline-block px-3 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 rounded-full text-xs font-bold uppercase tracking-wider">
-                                {portfolio.category.name}
-                            </span>
+                            <>
+                                <span className="text-brand-blue uppercase tracking-wider">
+                                    {portfolio.category.name}
+                                </span>
+                                <span className="text-text-muted/50">•</span>
+                            </>
                         )}
-                        <span className="text-xs text-text-muted font-medium">
+                        <span className="text-text-muted font-medium">
                             {isEn ? 'Verified Project Showcase' : 'Studi Kasus Proyek Terverifikasi'}
                         </span>
                     </div>

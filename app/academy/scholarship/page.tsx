@@ -95,9 +95,6 @@ export default function ScholarshipPage() {
                         ].map((collab, i) => (
                             <ScrollReveal key={i} animation="fade-up" delay={i * 100}>
                                 <div className="p-8 rounded-3xl bg-white dark:bg-glass-bg border border-glass-border hover:border-brand-blue/50 transition-all h-full flex flex-col">
-                                    <div className="inline-flex px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold mb-4 w-fit">
-                                        COLLABORATION
-                                    </div>
                                     <h3 className="text-xl font-bold text-text-main mb-3">{collab.title}</h3>
                                     <p className="text-sm text-text-gray font-medium flex-1">{collab.desc}</p>
                                 </div>

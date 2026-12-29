@@ -37,11 +37,6 @@ export default function HomePortfolios({ portfolios }: HomePortfoliosProps) {
                                         <span className="text-xs font-semibold uppercase tracking-wider">Project Showcase</span>
                                     </div>
                                 )}
-                                {portfolio.category && (
-                                    <span className="absolute top-4 left-4 px-3 py-1 bg-brand-bg/90 backdrop-blur border border-glass-border rounded-full text-xs font-bold text-brand-blue">
-                                        {portfolio.category.name}
-                                    </span>
-                                )}
                             </div>
                             <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
                                 <div className="space-y-2">

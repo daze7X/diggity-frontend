@@ -138,9 +138,6 @@ export default function SeminarPage() {
                                             />
                                         </div>
                                         <div className="p-6 flex flex-col grow">
-                                            <div className="inline-flex px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold mb-4 w-fit">
-                                                SEMINAR
-                                            </div>
                                             <h3 className="text-xl font-bold text-text-main mb-2 line-clamp-2">{p.title}</h3>
                                             <p className="text-sm text-text-gray font-medium line-clamp-2 mb-6">{p.description}</p>
                                             

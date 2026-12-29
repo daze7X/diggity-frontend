@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { useLanguage } from '../../../context/LanguageContext';
-import { User, Mail, KeyRound, Loader2, Save, CheckCircle } from 'lucide-react';
+import { User, Mail, KeyRound, Loader2, Save, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import SpotlightCard from '../../../components/SpotlightCard';
 
 export default function UserProfile() {
@@ -14,6 +14,8 @@ export default function UserProfile() {
     const [email, setEmail] = useState(user?.email || '');
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [message, setMessage] = useState('');
 
@@ -107,13 +109,21 @@ export default function UserProfile() {
                                 <label className="font-bold text-text-gray block text-xs">{locale === 'en' ? 'New Password' : 'Kata Sandi Baru'}</label>
                                 <div className="relative">
                                     <input
-                                        type="password"
+                                        type={showPassword ? 'text' : 'password'}
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         placeholder={locale === 'en' ? 'Min. 8 characters' : 'Min. 8 karakter'}
-                                        className="w-full pl-11 pr-4 py-3 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-xl focus:border-brand-blue focus:outline-none text-text-main"
+                                        className="w-full pl-11 pr-11 py-3 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-xl focus:border-brand-blue focus:outline-none text-text-main"
                                     />
                                     <KeyRound className="w-4.5 h-4.5 text-text-muted absolute left-4 top-3.5" />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword((prev) => !prev)}
+                                        aria-label={showPassword ? (locale === 'en' ? 'Hide password' : 'Sembunyikan kata sandi') : (locale === 'en' ? 'Show password' : 'Lihat kata sandi')}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-text-muted hover:text-text-main transition-colors cursor-pointer"
+                                    >
+                                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                    </button>
                                 </div>
                             </div>
 
@@ -122,14 +132,29 @@ export default function UserProfile() {
                                 <label className="font-bold text-text-gray block text-xs">{locale === 'en' ? 'Confirm New Password' : 'Konfirmasi Sandi Baru'}</label>
                                 <div className="relative">
                                     <input
-                                        type="password"
+                                        type={showConfirmPassword ? 'text' : 'password'}
                                         value={passwordConfirmation}
                                         onChange={(e) => setPasswordConfirmation(e.target.value)}
                                         placeholder={locale === 'en' ? 'Repeat new password' : 'Ulangi sandi baru'}
-                                        className="w-full pl-11 pr-4 py-3 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-xl focus:border-brand-blue focus:outline-none text-text-main"
+                                        className="w-full pl-11 pr-11 py-3 bg-neutral-950/5 dark:bg-neutral-950/20 border border-glass-border rounded-xl focus:border-brand-blue focus:outline-none text-text-main"
                                     />
                                     <KeyRound className="w-4.5 h-4.5 text-text-muted absolute left-4 top-3.5" />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowConfirmPassword((prev) => !prev)}
+                                        aria-label={showConfirmPassword ? (locale === 'en' ? 'Hide password' : 'Sembunyikan kata sandi') : (locale === 'en' ? 'Show password' : 'Lihat kata sandi')}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-text-muted hover:text-text-main transition-colors cursor-pointer"
+                                    >
+                                        {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                    </button>
                                 </div>
+                                {password && passwordConfirmation && (
+                                    <p className={`text-[11px] font-semibold ${password === passwordConfirmation ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+                                        {password === passwordConfirmation
+                                            ? (locale === 'en' ? 'Passwords match' : 'Kata sandi cocok')
+                                            : (locale === 'en' ? 'Passwords do not match' : 'Kata sandi belum cocok')}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>

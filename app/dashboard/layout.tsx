@@ -60,19 +60,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     };
 
     return (
-        <div className="relative min-h-screen pt-36 pb-20 md:pt-40 md:pb-28">
+        <div className="relative min-h-screen pt-28 pb-20 md:pt-32 md:pb-28 overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 md:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
                     
-                    {/* Sidebar navigation */}
-                    <div className="lg:col-span-1">
-                        <SpotlightCard className="p-6 border border-glass-border bg-glass-bg text-left space-y-6">
+                    {/* Sticky Sidebar Navigation */}
+                    <aside className="lg:col-span-1 lg:sticky lg:top-28">
+                        <SpotlightCard className="p-6 border border-glass-border bg-white dark:bg-glass-bg text-left space-y-6 shadow-sm">
                             
                             {/* User Welcome Block */}
-                            <div className="space-y-1 pb-4 border-b border-glass-border/40">
-                                <span className="text-[10px] font-black text-brand-blue uppercase tracking-widest block">{locale === 'en' ? 'Portal Dashboard' : 'Dashboard Portal'}</span>
+                            <div className="space-y-1 pb-4 border-b border-glass-border/60">
                                 <h3 className="text-base font-bold text-text-main leading-tight line-clamp-1">{user.name}</h3>
-                                <span className="text-[10px] text-text-muted font-mono leading-none block overflow-hidden text-ellipsis whitespace-nowrap">{user.email}</span>
+                                <span className="text-xs text-text-muted leading-none block overflow-hidden text-ellipsis whitespace-nowrap">{user.email}</span>
                             </div>
 
                             {/* Sidebar Links */}
@@ -105,7 +104,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                                 </button>
                             </nav>
                         </SpotlightCard>
-                    </div>
+                    </aside>
 
                     {/* Main content display */}
                     <div className="lg:col-span-3 min-h-[400px]">

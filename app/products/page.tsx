@@ -6,6 +6,8 @@ import { api } from '../../lib/api';
 import ScrollReveal from '../../components/ScrollReveal';
 import { Layers, MonitorSmartphone, ArrowRight, Bot, Cloud } from 'lucide-react';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
     title: 'Product Hub - Diggity',
     description: 'Jelajahi ekosistem produk unggulan Diggity: Business Software & Digital Marketplace.',
@@ -22,16 +24,8 @@ export default async function ProductsHubPage() {
         <div className="min-h-screen bg-bg-canvas flex flex-col">
             {/* HERO SECTION */}
             <div className="bg-brand-blue dark:bg-brand-bg dark:border-b dark:border-glass-border relative pt-32 pb-24 px-6 overflow-hidden">
-                {/* SVG Filter for Gooey Effect */}
-                
-
-                {/* Animated Background Blobs */}
-                <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block opacity-40 mix-blend-screen transform-gpu overflow-hidden" style={{ willChange: "transform" }}>
-                    <div className="absolute -left-32 top-1/4 w-96 h-96 bg-blue-600 rounded-full animate-morph-blob mix-blend-screen" />
-                    <div className="absolute -left-10 top-1/3 w-72 h-72 bg-indigo-500 rounded-full animate-gooey-1 mix-blend-screen" />
-                    <div className="absolute -right-32 bottom-1/4 w-96 h-96 bg-purple-600 rounded-full animate-morph-blob-fast mix-blend-screen" />
-                    <div className="absolute -right-10 bottom-1/3 w-64 h-64 bg-cyan-500 rounded-full animate-gooey-2 mix-blend-screen" />
-                </div>
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/10 blur-[90px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-[380px] h-[380px] bg-black/20 blur-[90px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
                 <div className="max-w-4xl mx-auto relative z-10 text-center space-y-6">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">

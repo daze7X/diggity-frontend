@@ -45,11 +45,21 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}) {
         }
     }
 
-    const res = await fetch(`${API_URL}${localizedEndpoint}`, {
-        headers,
+    const method = (options.method || 'GET').toUpperCase();
+    const isPublicRead = method === 'GET' && !token && options.cache !== 'no-store';
+
+    const fetchOptions: RequestInit = {
         ...options,
-        next: { revalidate: options?.next?.revalidate ?? 60 }
-    });
+        headers,
+    };
+
+    if (isPublicRead) {
+        (fetchOptions as any).next = { revalidate: (options as any)?.next?.revalidate ?? 30 };
+    } else if (!options.cache) {
+        fetchOptions.cache = 'no-store';
+    }
+
+    const res = await fetch(`${API_URL}${localizedEndpoint}`, fetchOptions);
 
     if (!res.ok) {
         throw new Error(`Failed to fetch API: ${res.statusText}`);
@@ -371,7 +381,7 @@ export interface SearchResults {
 }
 
 export const api = {
-    getCompanySettings: (): Promise<CompanySetting> => fetchAPI('/company-settings', { cache: 'no-store' }),
+    getCompanySettings: (): Promise<CompanySetting> => fetchAPI('/company-settings', { next: { revalidate: 60 } }),
     searchGlobal: (query: string): Promise<SearchResults> => fetchAPI(`/search?q=${encodeURIComponent(query)}`),
     
     getServices: (): Promise<Service[]> => fetchAPI('/services'),
@@ -392,8 +402,8 @@ export const api = {
     
     getPricings: (): Promise<Pricing[]> => fetchAPI('/pricings'),
     
-    getCareers: (): Promise<Career[]> => fetchAPI('/careers', { cache: 'no-store' }),
-    getCareerBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`, { cache: 'no-store' }),
+    getCareers: (): Promise<Career[]> => fetchAPI('/careers', { next: { revalidate: 30 } }),
+    getCareerBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`, { next: { revalidate: 30 } }),
     
     getSolutions: (): Promise<Service[]> => fetchAPI('/solutions'),
     getSolutionBySlug: (slug: string): Promise<Service> => fetchAPI(`/solutions/${slug}`),
@@ -403,7 +413,7 @@ export const api = {
         ),
     
     
-    getProductHierarchy: (): Promise<CategoryHierarchy[]> => fetchAPI('/products/hierarchy?v=2', { cache: 'no-store' }),
+    getProductHierarchy: (): Promise<CategoryHierarchy[]> => fetchAPI('/products/hierarchy?v=2', { next: { revalidate: 60 } }),
     getProductsBySubcategory: (
         slug: string, 
         params?: { filter?: string | null; sort?: string | null; page?: number; search?: string; types?: string | null }
@@ -445,8 +455,8 @@ export const api = {
     },
     getCourseBySlug: (slug: string): Promise<Course> => fetchAPI(`/academy/${slug}`),
     
-    getInsights: (): Promise<Blog[]> => fetchAPI('/blogs', { cache: 'no-store' }),
-    getInsightBySlug: (slug: string): Promise<Blog> => fetchAPI(`/blogs/${slug}`, { cache: 'no-store' }),
+    getInsights: (): Promise<Blog[]> => fetchAPI('/blogs', { next: { revalidate: 30 } }),
+    getInsightBySlug: (slug: string): Promise<Blog> => fetchAPI(`/blogs/${slug}`, { next: { revalidate: 30 } }),
     
     getJobConnect: (): Promise<Career[]> => fetchAPI('/careers'),
     getJobConnectBySlug: (slug: string): Promise<Career> => fetchAPI(`/careers/${slug}`),

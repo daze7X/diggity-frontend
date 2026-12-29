@@ -110,7 +110,7 @@ export default async function RootLayout({
         <Script
           src="https://app.sandbox.midtrans.com/snap/snap.js"
           data-client-key="Mid-client-3RZmxOI4PZwuaWD-"
-          strategy="beforeInteractive"
+          strategy="lazyOnload"
         />
         <AnalyticsTracker />
       </head>
@@ -138,7 +138,7 @@ export default async function RootLayout({
             <RouteScrollReset />
             <Navbar />
             <main className="flex-grow min-h-screen">{children}</main>
-            <Footer />
+            <Footer initialSettings={settings} />
             <BackToTop />
             <WhatsAppButton />
           </LanguageProvider>

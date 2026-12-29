@@ -24,9 +24,9 @@ const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
-export default function Footer() {
+export default function Footer({ initialSettings }: { initialSettings?: CompanySetting | null }) {
     const { t, language: locale } = useLanguage();
-    const [settings, setSettings] = useState<CompanySetting>({
+    const [settings, setSettings] = useState<CompanySetting>(initialSettings || {
         name: 'Diggity Agency',
         email: 'hello@diggity.com',
         whatsapp: '628123456789',
@@ -37,10 +37,11 @@ export default function Footer() {
     const [message, setMessage] = useState('');
 
     useEffect(() => {
+        if (initialSettings) return;
         api.getCompanySettings()
             .then(setSettings)
             .catch((err) => console.error('Failed to load company settings:', err));
-    }, []);
+    }, [initialSettings]);
 
     const handleSubscribe = async (e: React.FormEvent) => {
         e.preventDefault();

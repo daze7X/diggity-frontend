@@ -96,9 +96,9 @@ export default async function Home() {
         <div className="min-h-screen relative pb-20 selection:bg-brand-blue/20">
             {/* 1. HERO HEADER (Enterprise Style) */}
             <div className="bg-brand-blue dark:bg-brand-bg relative pt-36 pb-48 px-6 overflow-hidden">
-                {/* Glowing orbs */}
-                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 blur-[100px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-black/20 blur-[100px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+                {/* Subtle static ambient accents (lightweight GPU footprint) */}
+                <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-white/10 blur-[90px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-[420px] h-[420px] bg-black/20 blur-[90px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
                 
                 {/* Dynamic Wave Background */}
                 <div className="absolute inset-0 pointer-events-none z-0 select-none overflow-hidden [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]">
@@ -109,34 +109,6 @@ export default async function Home() {
                         priority
                         className="object-cover object-top opacity-20 mix-blend-overlay"
                     />
-                </div>
-
-                                {/* SVG Filter for Gooey Effect */}
-                <svg className="absolute hidden">
-                    <defs>
-                        <filter id="goo" x="-50%" y="-50%" width="200%" height="200%">
-                            <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
-                            <feColorMatrix in="blur" mode="matrix" values="
-                                1 0 0 0 0
-                                0 1 0 0 0
-                                0 0 1 0 0
-                                0 0 0 22 -9" result="goo" />
-                            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-                        </filter>
-                    </defs>
-                </svg>
-
-                {/* Lava Lamp Chamber with Gooey Filter (True Metaballs) */}
-                <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block opacity-40 mix-blend-screen transform-gpu overflow-hidden" style={{ filter: "url('#goo')", willChange: "filter, transform" }}>
-                    
-                    {/* LEFT FLANK CLUSTER */}
-                    <div className="absolute -left-32 top-1/4 w-96 h-96 bg-blue-600 rounded-full animate-morph-blob mix-blend-screen" />
-                    <div className="absolute -left-10 top-1/3 w-72 h-72 bg-indigo-500 rounded-full animate-gooey-1 mix-blend-screen" />
-
-                    {/* RIGHT FLANK CLUSTER */}
-                    <div className="absolute -right-32 bottom-1/4 w-96 h-96 bg-purple-600 rounded-full animate-morph-blob-fast mix-blend-screen" />
-                    <div className="absolute -right-10 bottom-1/3 w-64 h-64 bg-cyan-500 rounded-full animate-gooey-2 mix-blend-screen" />
-
                 </div>
 
                 <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">

@@ -77,11 +77,26 @@ export default async function Home() {
             api.getInsights().catch(() => []),
         ]);
         services = servicesRes;
-        portfolios = portfoliosRes;
+
+        // Prioritize portfolios marked as Featured (Tampilkan di Home); fallback to latest 3
+        const featuredPortfolios = portfoliosRes.filter((p) => Boolean(p.is_featured));
+        portfolios = featuredPortfolios.length > 0
+            ? featuredPortfolios.slice(0, 6)
+            : portfoliosRes.slice(0, 3);
+
         testimonials = testimonialsRes;
         settings = settingsRes;
-        products = productsRes.slice(0, 4); // Limit to top 4 products
-        blogs = blogsRes.slice(0, 3); // Limit to top 3 blogs
+
+        // Prioritize products marked as Popular / Unggulan in Admin CMS; fill up to 4
+        const popularProducts = productsRes.filter((p) => Boolean(p.is_popular));
+        const otherProducts = productsRes.filter((p) => !p.is_popular);
+        products = [...popularProducts, ...otherProducts].slice(0, 4);
+
+        // Prioritize non-archived blogs/news marked as Featured Content in Admin CMS; fill up to 3
+        const activeBlogs = blogsRes.filter((b) => (b.status || '').toLowerCase() !== 'archived');
+        const featuredBlogs = activeBlogs.filter((b) => Boolean(b.is_featured));
+        const regularBlogs = activeBlogs.filter((b) => !b.is_featured);
+        blogs = [...featuredBlogs, ...regularBlogs].slice(0, 3);
     } catch (error) {
         console.error('Error fetching home page data:', error);
     }

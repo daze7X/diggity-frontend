@@ -26,7 +26,9 @@ export default function InsightsHubPage() {
         api.getInsights()
             .then((blogs) => {
                 if (blogs && blogs.length > 0) {
-                    setFeaturedBlog(blogs[0]);
+                    const active = blogs.filter((b) => (b.status || '').toLowerCase() !== 'archived');
+                    const picked = active.find((b) => Boolean(b.is_featured)) || active[0] || blogs[0];
+                    setFeaturedBlog(picked);
                 }
             })
             .catch(() => {});

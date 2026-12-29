@@ -52,10 +52,15 @@ export default function Navbar() {
     const pathname = usePathname();
 
     useEffect(() => {
-        // Fetch featured blogs for the dropdown panel
+        // Fetch featured blogs for the dropdown panel (prioritize Admin CMS is_featured flag)
         api.getInsights()
             .then((data) => {
-                setFeaturedBlogs(data.slice(0, 4));
+                const active = Array.isArray(data)
+                    ? data.filter((b) => (b.status || '').toLowerCase() !== 'archived')
+                    : [];
+                const featured = active.filter((b) => Boolean(b.is_featured));
+                const rest = active.filter((b) => !b.is_featured);
+                setFeaturedBlogs([...featured, ...rest].slice(0, 4));
             })
             .catch((err) => {
                 console.error('Failed to load insights in navbar:', err);

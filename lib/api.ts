@@ -191,6 +191,7 @@ export interface Portfolio {
     result?: string;
     image?: string;
     gallery?: string[];
+    is_featured?: boolean;
     category?: Category;
     created_at: string;
     testimonial?: Testimonial;
